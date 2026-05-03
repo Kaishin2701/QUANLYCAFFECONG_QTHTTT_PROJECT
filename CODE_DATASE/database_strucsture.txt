@@ -1,0 +1,3329 @@
+USE [master]
+GO
+/****** Object:  Database [QLY_CONGCAFFE]    Script Date: 5/3/2026 10:02:11 PM ******/
+CREATE DATABASE [QLY_CONGCAFFE]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'QLY_CONGCAFFE', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\DATA\QLY_CONGCAFFE.mdf' , SIZE = 1449984KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'QLY_CONGCAFFE_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\DATA\QLY_CONGCAFFE_log.ldf' , SIZE = 1843200KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET COMPATIBILITY_LEVEL = 160
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [QLY_CONGCAFFE].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET  MULTI_USER 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [QLY_CONGCAFFE]
+GO
+/****** Object:  User [store_manager]    Script Date: 5/3/2026 10:02:11 PM ******/
+CREATE USER [store_manager] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[dbo]
+GO
+/****** Object:  User [staff_user2]    Script Date: 5/3/2026 10:02:11 PM ******/
+CREATE USER [staff_user2] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[dbo]
+GO
+/****** Object:  User [staff_user1]    Script Date: 5/3/2026 10:02:11 PM ******/
+CREATE USER [staff_user1] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[dbo]
+GO
+/****** Object:  DatabaseRole [staff_role]    Script Date: 5/3/2026 10:02:11 PM ******/
+CREATE ROLE [staff_role]
+GO
+ALTER ROLE [db_owner] ADD MEMBER [store_manager]
+GO
+ALTER ROLE [staff_role] ADD MEMBER [staff_user2]
+GO
+ALTER ROLE [staff_role] ADD MEMBER [staff_user1]
+GO
+/****** Object:  Table [dbo].[HOADON_NHAP]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[HOADON_NHAP](
+	[MaHD_NH] [char](10) NOT NULL,
+	[MaNV] [char](10) NULL,
+	[MaNCC] [char](6) NULL,
+	[NgayLap] [datetime] NOT NULL,
+	[PTThanhToan] [char](10) NOT NULL,
+	[TongTien] [decimal](18, 2) NOT NULL,
+	[ThueVAT] [decimal](5, 2) NULL,
+ CONSTRAINT [PK_HOADON_NHAP] PRIMARY KEY CLUSTERED 
+(
+	[MaHD_NH] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[HOADON_NHAP_VIEW]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [dbo].[HOADON_NHAP_VIEW]
+AS
+SELECT MaHD_NH, MaNV, MaNCC, PTThanhToan, ThueVAT
+FROM     dbo.HOADON_NHAP
+GO
+/****** Object:  Table [dbo].[CTHD_BAN]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CTHD_BAN](
+	[MaBILL] [char](10) NOT NULL,
+	[MaSP] [char](10) NOT NULL,
+	[SoLuong] [int] NOT NULL,
+	[DonGiaSP] [decimal](18, 2) NOT NULL,
+	[ThanhTien]  AS ([SoLuong]*[DonGiaSP]),
+ CONSTRAINT [PK_CTHD] PRIMARY KEY CLUSTERED 
+(
+	[MaBILL] ASC,
+	[MaSP] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CTHD_NHAP]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CTHD_NHAP](
+	[MaHD_NH] [char](10) NOT NULL,
+	[MaNVL] [char](10) NOT NULL,
+	[SoLuong] [int] NOT NULL,
+	[HSD] [datetime] NOT NULL,
+	[DonGiaNVL] [decimal](18, 2) NOT NULL,
+	[ThanhTien]  AS ([SoLuong]*[DonGiaNVL]),
+ CONSTRAINT [PK_CTHD_NHAP] PRIMARY KEY CLUSTERED 
+(
+	[MaHD_NH] ASC,
+	[MaNVL] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[HOADON_BAN]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[HOADON_BAN](
+	[MaBILL] [char](10) NOT NULL,
+	[TongTien] [decimal](10, 2) NOT NULL,
+	[PTThanhToan] [nvarchar](50) NOT NULL,
+	[TGBAN] [datetime] NOT NULL,
+	[MaKH] [char](10) NULL,
+	[MaNV] [char](10) NULL,
+	[MSBAN] [char](10) NULL,
+ CONSTRAINT [PK_HOADON] PRIMARY KEY CLUSTERED 
+(
+	[MaBILL] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[KHACHHANG]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[KHACHHANG](
+	[MaKH] [char](10) NOT NULL,
+	[TenKH] [nvarchar](100) NOT NULL,
+	[NgaySinhKH] [date] NOT NULL,
+	[SDTKH] [varbinary](max) NULL,
+	[DiaChiKH] [varbinary](max) NULL,
+ CONSTRAINT [PK_KHACHHANG] PRIMARY KEY CLUSTERED 
+(
+	[MaKH] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[LOAISANPHAM]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[LOAISANPHAM](
+	[MaLSP] [char](10) NOT NULL,
+	[TenLSP] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_MaLSP_LOAISANPHAM] PRIMARY KEY CLUSTERED 
+(
+	[MaLSP] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NCC]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NCC](
+	[MaNCC] [char](6) NOT NULL,
+	[TenNCC] [nvarchar](100) NOT NULL,
+	[SDTNCC] [varbinary](max) NULL,
+	[DiaChiNCC] [varbinary](max) NULL,
+ CONSTRAINT [PK_NCC] PRIMARY KEY CLUSTERED 
+(
+	[MaNCC] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NHANVIEN]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NHANVIEN](
+	[MaNV] [char](10) NOT NULL,
+	[TenNV] [nvarchar](50) NOT NULL,
+	[GioiTinh] [nvarchar](3) NOT NULL,
+	[NgaySinhNV] [datetime] NOT NULL,
+	[STK] [varbinary](max) NULL,
+	[SDTNV] [varbinary](max) NULL,
+ CONSTRAINT [PK_NHANVIEN] PRIMARY KEY CLUSTERED 
+(
+	[MaNV] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NVL]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NVL](
+	[MaNVL] [char](10) NOT NULL,
+	[TenNVL] [nvarchar](100) NOT NULL,
+	[DVT] [nvarchar](10) NOT NULL,
+ CONSTRAINT [PK_NVL] PRIMARY KEY CLUSTERED 
+(
+	[MaNVL] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SANPHAM]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SANPHAM](
+	[MaSP] [char](10) NOT NULL,
+	[TenSP] [nvarchar](30) NOT NULL,
+	[MaLSP] [char](10) NULL,
+	[GiaSP] [decimal](18, 2) NULL,
+ CONSTRAINT [PK_MaSP_SANPHAM] PRIMARY KEY CLUSTERED 
+(
+	[MaSP] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[VITRI]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[VITRI](
+	[MSBan] [char](10) NOT NULL,
+	[KVBan] [nvarchar](10) NOT NULL,
+	[TrangThai] [nvarchar](10) NOT NULL,
+ CONSTRAINT [PK_BAN_VITRI] PRIMARY KEY CLUSTERED 
+(
+	[MSBan] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[CTHD_NHAP] ADD  DEFAULT ((0)) FOR [DonGiaNVL]
+GO
+ALTER TABLE [dbo].[HOADON_NHAP] ADD  DEFAULT ((0.1)) FOR [ThueVAT]
+GO
+ALTER TABLE [dbo].[CTHD_BAN]  WITH CHECK ADD  CONSTRAINT [FK_CTHD_HD] FOREIGN KEY([MaBILL])
+REFERENCES [dbo].[HOADON_BAN] ([MaBILL])
+GO
+ALTER TABLE [dbo].[CTHD_BAN] CHECK CONSTRAINT [FK_CTHD_HD]
+GO
+ALTER TABLE [dbo].[CTHD_BAN]  WITH CHECK ADD  CONSTRAINT [FK_CTHD_SP] FOREIGN KEY([MaSP])
+REFERENCES [dbo].[SANPHAM] ([MaSP])
+GO
+ALTER TABLE [dbo].[CTHD_BAN] CHECK CONSTRAINT [FK_CTHD_SP]
+GO
+ALTER TABLE [dbo].[CTHD_NHAP]  WITH CHECK ADD  CONSTRAINT [FK_CTHDN_HOADON_NHAP] FOREIGN KEY([MaHD_NH])
+REFERENCES [dbo].[HOADON_NHAP] ([MaHD_NH])
+GO
+ALTER TABLE [dbo].[CTHD_NHAP] CHECK CONSTRAINT [FK_CTHDN_HOADON_NHAP]
+GO
+ALTER TABLE [dbo].[CTHD_NHAP]  WITH CHECK ADD  CONSTRAINT [FK_CTHDN_NVL] FOREIGN KEY([MaNVL])
+REFERENCES [dbo].[NVL] ([MaNVL])
+GO
+ALTER TABLE [dbo].[CTHD_NHAP] CHECK CONSTRAINT [FK_CTHDN_NVL]
+GO
+ALTER TABLE [dbo].[HOADON_BAN]  WITH CHECK ADD  CONSTRAINT [FK_HDB_KH] FOREIGN KEY([MaKH])
+REFERENCES [dbo].[KHACHHANG] ([MaKH])
+GO
+ALTER TABLE [dbo].[HOADON_BAN] CHECK CONSTRAINT [FK_HDB_KH]
+GO
+ALTER TABLE [dbo].[HOADON_BAN]  WITH CHECK ADD  CONSTRAINT [FK_HDB_NV] FOREIGN KEY([MaNV])
+REFERENCES [dbo].[NHANVIEN] ([MaNV])
+GO
+ALTER TABLE [dbo].[HOADON_BAN] CHECK CONSTRAINT [FK_HDB_NV]
+GO
+ALTER TABLE [dbo].[HOADON_BAN]  WITH CHECK ADD  CONSTRAINT [FK_HDB_VT] FOREIGN KEY([MSBAN])
+REFERENCES [dbo].[VITRI] ([MSBan])
+GO
+ALTER TABLE [dbo].[HOADON_BAN] CHECK CONSTRAINT [FK_HDB_VT]
+GO
+ALTER TABLE [dbo].[HOADON_NHAP]  WITH CHECK ADD  CONSTRAINT [FK_HDN_NCC] FOREIGN KEY([MaNCC])
+REFERENCES [dbo].[NCC] ([MaNCC])
+GO
+ALTER TABLE [dbo].[HOADON_NHAP] CHECK CONSTRAINT [FK_HDN_NCC]
+GO
+ALTER TABLE [dbo].[HOADON_NHAP]  WITH CHECK ADD  CONSTRAINT [FK_HDN_NHANVIEN] FOREIGN KEY([MaNV])
+REFERENCES [dbo].[NHANVIEN] ([MaNV])
+GO
+ALTER TABLE [dbo].[HOADON_NHAP] CHECK CONSTRAINT [FK_HDN_NHANVIEN]
+GO
+ALTER TABLE [dbo].[SANPHAM]  WITH CHECK ADD  CONSTRAINT [FK_SP_LSP] FOREIGN KEY([MaLSP])
+REFERENCES [dbo].[LOAISANPHAM] ([MaLSP])
+GO
+ALTER TABLE [dbo].[SANPHAM] CHECK CONSTRAINT [FK_SP_LSP]
+GO
+ALTER TABLE [dbo].[CTHD_BAN]  WITH CHECK ADD  CONSTRAINT [CK_SOLUONG] CHECK  (([SoLuong]>(0)))
+GO
+ALTER TABLE [dbo].[CTHD_BAN] CHECK CONSTRAINT [CK_SOLUONG]
+GO
+ALTER TABLE [dbo].[CTHD_NHAP]  WITH CHECK ADD  CONSTRAINT [CK_SoLuong_CTHDN] CHECK  (([SoLuong]>(0)))
+GO
+ALTER TABLE [dbo].[CTHD_NHAP] CHECK CONSTRAINT [CK_SoLuong_CTHDN]
+GO
+ALTER TABLE [dbo].[HOADON_BAN]  WITH CHECK ADD  CONSTRAINT [CK_MABILL] CHECK  ((len([MaBILL])<=(10)))
+GO
+ALTER TABLE [dbo].[HOADON_BAN] CHECK CONSTRAINT [CK_MABILL]
+GO
+ALTER TABLE [dbo].[HOADON_BAN]  WITH CHECK ADD  CONSTRAINT [CK_TGBAN] CHECK  (([TGBAN]<=getdate()))
+GO
+ALTER TABLE [dbo].[HOADON_BAN] CHECK CONSTRAINT [CK_TGBAN]
+GO
+ALTER TABLE [dbo].[HOADON_BAN]  WITH CHECK ADD  CONSTRAINT [CK_TONG_HDB] CHECK  (([TongTien]>=(0)))
+GO
+ALTER TABLE [dbo].[HOADON_BAN] CHECK CONSTRAINT [CK_TONG_HDB]
+GO
+ALTER TABLE [dbo].[HOADON_NHAP]  WITH CHECK ADD  CONSTRAINT [CK_NgayLap_HDN] CHECK  (([NgayLap]<=getdate()))
+GO
+ALTER TABLE [dbo].[HOADON_NHAP] CHECK CONSTRAINT [CK_NgayLap_HDN]
+GO
+ALTER TABLE [dbo].[HOADON_NHAP]  WITH CHECK ADD  CONSTRAINT [CK_ThueVAT_HDN] CHECK  (([ThueVAT]>=(0)))
+GO
+ALTER TABLE [dbo].[HOADON_NHAP] CHECK CONSTRAINT [CK_ThueVAT_HDN]
+GO
+ALTER TABLE [dbo].[HOADON_NHAP]  WITH CHECK ADD  CONSTRAINT [CK_TongTien_HDN] CHECK  (([TongTien]>=(0)))
+GO
+ALTER TABLE [dbo].[HOADON_NHAP] CHECK CONSTRAINT [CK_TongTien_HDN]
+GO
+ALTER TABLE [dbo].[KHACHHANG]  WITH CHECK ADD CHECK  (([NgaySinhKH]<getdate()))
+GO
+ALTER TABLE [dbo].[KHACHHANG]  WITH CHECK ADD  CONSTRAINT [CK_MaKH_KHACHHANG] CHECK  ((len([MaKH])=(10)))
+GO
+ALTER TABLE [dbo].[KHACHHANG] CHECK CONSTRAINT [CK_MaKH_KHACHHANG]
+GO
+ALTER TABLE [dbo].[LOAISANPHAM]  WITH CHECK ADD  CONSTRAINT [CK_MALSP] CHECK  ((len([MaLSP])<=(10)))
+GO
+ALTER TABLE [dbo].[LOAISANPHAM] CHECK CONSTRAINT [CK_MALSP]
+GO
+ALTER TABLE [dbo].[NHANVIEN]  WITH CHECK ADD  CONSTRAINT [CK_GTNV] CHECK  (([GioiTinh]=N'Nữ' OR [GioiTinh]=N'Nam'))
+GO
+ALTER TABLE [dbo].[NHANVIEN] CHECK CONSTRAINT [CK_GTNV]
+GO
+ALTER TABLE [dbo].[NHANVIEN]  WITH CHECK ADD  CONSTRAINT [CK_MANV_NHANVIEN] CHECK  ((len([MaNV])>=(2) AND len([MaNV])<=(10)))
+GO
+ALTER TABLE [dbo].[NHANVIEN] CHECK CONSTRAINT [CK_MANV_NHANVIEN]
+GO
+ALTER TABLE [dbo].[NHANVIEN]  WITH CHECK ADD  CONSTRAINT [CK_NGAYSINH] CHECK  (([NgaySinhNV]<getdate()))
+GO
+ALTER TABLE [dbo].[NHANVIEN] CHECK CONSTRAINT [CK_NGAYSINH]
+GO
+ALTER TABLE [dbo].[SANPHAM]  WITH CHECK ADD  CONSTRAINT [CK_MASP] CHECK  ((len([MaSP])<=(10)))
+GO
+ALTER TABLE [dbo].[SANPHAM] CHECK CONSTRAINT [CK_MASP]
+GO
+ALTER TABLE [dbo].[VITRI]  WITH CHECK ADD  CONSTRAINT [CK_KVB] CHECK  ((len([KVBAN])<=(10)))
+GO
+ALTER TABLE [dbo].[VITRI] CHECK CONSTRAINT [CK_KVB]
+GO
+ALTER TABLE [dbo].[VITRI]  WITH CHECK ADD  CONSTRAINT [CK_MSBAN_BAN] CHECK  ((len([MSBAN])<=(10)))
+GO
+ALTER TABLE [dbo].[VITRI] CHECK CONSTRAINT [CK_MSBAN_BAN]
+GO
+ALTER TABLE [dbo].[VITRI]  WITH CHECK ADD  CONSTRAINT [CK_TT] CHECK  ((len([TRANGTHAI])<=(10)))
+GO
+ALTER TABLE [dbo].[VITRI] CHECK CONSTRAINT [CK_TT]
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_HOADON_NHAP]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[dumpDL_HOADON_NHAP]
+    @max INT = 1000000 -- Đặt tham số để dễ dàng thay đổi, mặc định 50.000 theo phân tích
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- =========================================================================
+    -- 1. Khởi tạo các biến môi trường và nạp bộ nhớ đệm (Cache) cho Foreign Key
+    -- =========================================================================
+    DECLARE @ngayBD DATETIME = '2023-01-01';
+    DECLARE @ngayKT DATETIME = GETDATE();
+    DECLARE @count INT = 1;
+
+    -- Biến tạm lưu trữ chi tiết dòng
+    DECLARE @MaHD_NH CHAR(10);
+    DECLARE @MaNV CHAR(10);
+    DECLARE @MaNCC CHAR(6);
+    DECLARE @NgayLap DATETIME;
+    DECLARE @PTThanhToan CHAR(10);
+    DECLARE @ThueVAT DECIMAL(5,2);
+    DECLARE @TongTien DECIMAL(18,2) = 0; -- Mặc định bằng 0 theo thuật toán
+
+    -- TỐI ƯU HIỆU NĂNG: Nạp danh sách Nhân viên vào biến bảng có đánh ID
+    DECLARE @ListNV TABLE (ID INT IDENTITY(1,1), MaNV CHAR(10));
+    INSERT INTO @ListNV (MaNV) SELECT MaNV FROM NHANVIEN;
+    DECLARE @TongSoNV INT = @@ROWCOUNT;
+
+    -- TỐI ƯU HIỆU NĂNG: Nạp danh sách NCC vào biến bảng có đánh ID
+    DECLARE @ListNCC TABLE (ID INT IDENTITY(1,1), MaNCC CHAR(6));
+    INSERT INTO @ListNCC (MaNCC) SELECT MaNCC FROM NCC;
+    DECLARE @TongSoNCC INT = @@ROWCOUNT;
+
+    -- Kiểm tra an toàn: Đảm bảo bảng NHANVIEN và NCC đã có dữ liệu
+    IF (@TongSoNV = 0 OR @TongSoNCC = 0)
+    BEGIN
+        PRINT N'LỖI: Bảng NHANVIEN hoặc NCC chưa có dữ liệu. Không thể tạo hóa đơn!';
+        RETURN;
+    END
+
+    -- Biến hỗ trợ random
+    DECLARE @RandomNVID INT;
+    DECLARE @RandomNCCID INT;
+    DECLARE @TotalSeconds INT = DATEDIFF(SECOND, @ngayBD, @ngayKT);
+
+    -- =========================================================================
+    -- 2. Vòng lặp tạo dữ liệu hóa đơn nhập
+    -- =========================================================================
+    WHILE @count <= @max
+    BEGIN
+        -- Tạo Mã hóa đơn: 'HDN' + 7 chữ số (Ví dụ: HDN0000001, HDN0000002...)
+        SET @MaHD_NH = 'HDN' + RIGHT('0000000' + CAST(@count AS VARCHAR), 7);
+
+        -- Tạo ngày lập ngẫu nhiên từ @ngayBD đến @ngayKT (Random đến từng giây)
+        SET @NgayLap = DATEADD(SECOND, ABS(CHECKSUM(NEWID())) % @TotalSeconds, @ngayBD);
+
+        -- Lấy ngẫu nhiên 1 Nhân viên cực nhanh dựa trên ID
+        SET @RandomNVID = (ABS(CHECKSUM(NEWID())) % @TongSoNV) + 1;
+        SELECT @MaNV = MaNV FROM @ListNV WHERE ID = @RandomNVID;
+
+        -- Lấy ngẫu nhiên 1 Nhà cung cấp cực nhanh dựa trên ID
+        SET @RandomNCCID = (ABS(CHECKSUM(NEWID())) % @TongSoNCC) + 1;
+        SELECT @MaNCC = MaNCC FROM @ListNCC WHERE ID = @RandomNCCID;
+
+        -- Phương thức thanh toán: Random TM hoặc CK
+        IF (ABS(CHECKSUM(NEWID())) % 2 = 0)
+            SET @PTThanhToan = 'TM';
+        ELSE
+            SET @PTThanhToan = 'CK';
+
+        -- Thuế VAT: Random 0.08 (8%) hoặc 0.10 (10%)
+        IF (ABS(CHECKSUM(NEWID())) % 2 = 0)
+            SET @ThueVAT = 0.08;
+        ELSE
+            SET @ThueVAT = 0.10;
+
+        -- =====================================================================
+        -- 3. Xử lý ngoại lệ và Thực thi chèn dữ liệu
+        -- =====================================================================
+        BEGIN TRY
+            INSERT INTO HOADON_NHAP (MaHD_NH, MaNV, MaNCC, NgayLap, PTThanhToan, TongTien, ThueVAT)
+            VALUES (@MaHD_NH, @MaNV, @MaNCC, @NgayLap, @PTThanhToan, @TongTien, @ThueVAT);
+            
+            -- Chỉ tăng biến đếm nếu insert thành công (nếu xảy ra lỗi trùng mã HDN sẽ thử lại)
+            SET @count = @count + 1;
+        END TRY
+        BEGIN CATCH
+            -- In ra thông báo lỗi chi tiết
+            PRINT N'LỖI CHÈN TẠI MÃ ' + @MaHD_NH + ': ' + ERROR_MESSAGE();
+            -- Ép tăng biến đếm để vòng lặp không bị kẹt vô hạn nếu lỗi logic cứng
+            SET @count = @count + 1;
+        END CATCH
+    END
+
+    PRINT N'Đã hoàn tất dump ' + CAST(@max AS NVARCHAR) + N' bản ghi vào bảng HOADON_NHAP!';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_KHACHHANG]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[dumpDL_KHACHHANG]
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @tuDienTen TABLE (khoaTen NVARCHAR(10), giaTriTen NVARCHAR(MAX));
+    DECLARE @quan TABLE (quan NVARCHAR(50));
+    DECLARE @dauSo TABLE (dauSo NVARCHAR(10));
+
+    INSERT INTO @dauSo VALUES 
+    ('032'),('033'),('034'),('035'),('036'),('037'),('038'),
+    ('039'),('086'),('096'),('097'),('098'),('070'),('076'),('077'),
+    ('078'),('079'),('089'),('090'),('093'),('081'),('082'),('083'),
+    ('084'),('085'),('088'),('091'),('094');
+
+    INSERT INTO @tuDienTen VALUES
+    (N'Họ', N'Nguyễn,Phan,Lê,Văn,Phạm,Phùng,Đinh,Trần,Mai,Chu,Sử,Khổng,Hoàng,Huỳnh,Vũ,Đặng,Nông,Ứng,Phí,Lương,Lại,Ma,Đào,Lữ,Vương,Đổng,Trịnh,Mẫn,Võ,Bùi,Dương,Ngô,Hồ,Lý,Tôn,Sầm,Ông,Triệu,Quách'),
+    (N'Tên Đệm', N'Văn,Thị,Duy,Đình,Khánh,Minh,Đức,Công,Bảo,Hoài,Gia,Mai,Ngọc,Thu,Vân,Vỹ,Như,Quỳnh,Thảo,Thanh'),
+    (N'Tên', N'Anh,Vy,Thủy,Mai,Đan,Phụng,Thư,Thụy,Hưng,Vũ,Trúc,Lan,Mạnh,Nam,Phúc,Công,Duy,Ý,Tuyết,Hiến,An,Hoàng,Ngân,Tam,Nhiên,Hương,Hoa,Mỹ,Thiệu,Nghi,Tú,Sâm,Bắc,Tây,Đông');
+
+    INSERT INTO @quan VALUES
+    (N'Hải Châu'), (N'Sơn Trà'), (N'Ngũ Hành Sơn'), (N'Thanh Khê'),
+    (N'Hòa Vang'), (N'Cẩm Lệ'), (N'Liên Chiểu');
+
+    DECLARE 
+        @count INT = 1,
+        @max INT = 1000000, 
+        @ngayBD DATE = '1970-01-01',
+        @ngayKT DATE = '2006-12-31',
+        @daysDiff INT;
+
+    SET @daysDiff = DATEDIFF(DAY, @ngayBD, @ngayKT);
+
+    WHILE @count <= @max
+    BEGIN
+        DECLARE 
+            @maKH CHAR(10), -- Sửa lại thành CHAR(10)
+            @tenKH NVARCHAR(50),
+            @sdt_KH CHAR(10),
+            @ngaySinh DATE,
+            @dchi_KH NVARCHAR(100),
+            @ho NVARCHAR(20),
+            @tenDem NVARCHAR(20),
+            @ten NVARCHAR(20),
+            @tenQuan NVARCHAR(50),
+            @duong NVARCHAR(50);
+
+        -- Sửa lại 8 số 0 để chuỗi KH + 8 số = 10 ký tự
+        SET @maKH = 'KH' + RIGHT('00000000' + CAST(@count AS VARCHAR), 8); 
+
+        SET @ho = (SELECT TOP 1 VALUE FROM STRING_SPLIT((SELECT giaTriTen FROM @tuDienTen WHERE khoaTen = N'Họ'), ',') ORDER BY NEWID());
+        SET @tenDem = (SELECT TOP 1 VALUE FROM STRING_SPLIT((SELECT giaTriTen FROM @tuDienTen WHERE khoaTen = N'Tên Đệm'), ',') ORDER BY NEWID());
+        SET @ten = (SELECT TOP 1 VALUE FROM STRING_SPLIT((SELECT giaTriTen FROM @tuDienTen WHERE khoaTen = N'Tên'), ',') ORDER BY NEWID());
+
+        SET @tenKH = @ho + ' ' + @tenDem + ' ' + @ten;
+
+        SET @sdt_KH = (SELECT TOP 1 dauSo FROM @dauSo ORDER BY NEWID())
+                      + RIGHT(CAST(CAST(RAND() * 9000000 + 1000000 AS INT) AS VARCHAR), 7);
+
+        SET @ngaySinh = DATEADD(DAY, ABS(CHECKSUM(NEWID())) % @daysDiff, @ngayBD);
+
+        SELECT TOP 1 @tenQuan = quan FROM @quan ORDER BY NEWID();
+
+        SET @duong =
+            CASE    
+                WHEN @tenQuan = N'Hải Châu' THEN (SELECT TOP 1 duong FROM (VALUES 
+                (N'Cao Thắng'), (N'Lê Đình Lý'), (N'Hùng Vương'), (N'Lê Lợi'), (N'3.2'), (N'Nguyễn Chí Thanh'), 
+                (N'Phan Châu Trinh'), (N'Tiểu La'), (N'2.9'), (N'Quang Trung'), (N'Đống Đa'), (N'Nguyễn Du'), 
+                (N'Lý Tự Trọng'), (N'Hoàng Diệu'), (N'Ông Ích Khiêm'), (N'Nguyễn Hoàng'), (N'Thái Phiên'), (N'Lê Hồng Phong'), 
+                (N'Hoàng Văn Thụ'), (N'Yên Bái'), (N'Trưng Nữ Vương'), (N'Ngô Gia Tự'), (N'Triệu Nữ Vương'), 
+                (N'Pasteur'), (N'Lê Đình Dương'), (N'Nguyễn Văn Linh'), (N'Lê Thanh Nghị'), (N'Xô Viết Nghệ Tĩnh'),
+                (N'Trần Phú'), (N'Bạch Đằng')) AS tenDuong (duong) ORDER BY NEWID())
+                ELSE N'Nguyễn Văn Linh'
+            END
+
+        SET @dchi_KH =
+            N'Số ' + CAST(ROUND(RAND() * 999, 0) AS NVARCHAR(10)) +
+            N', Đường ' + @duong +
+            N', ' + @tenQuan +
+            N', Đà Nẵng';
+
+        BEGIN TRY
+            INSERT INTO KHACHHANG (MaKH, TenKH, SDTKH, NgaySinhKH, DiaChiKH)
+            VALUES (@maKH, @tenKH, @sdt_KH, @ngaySinh, @dchi_KH);
+
+            SET @count = @count + 1;
+        END TRY
+        BEGIN CATCH
+            PRINT N'Lỗi tại dòng ' + CAST(@count AS VARCHAR) + N': ' + ERROR_MESSAGE();
+            SET @count = @count + 1; 
+        END CATCH
+    END
+END
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_LOAISANPHAM]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROC [dbo].[dumpDL_LOAISANPHAM]
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- =========================================================================
+    -- 1. Khởi tạo bảng chứa danh sách tên loại sản phẩm (có ID tự tăng để lặp)
+    -- =========================================================================
+    DECLARE @ListTenLSP TABLE (ID INT IDENTITY(1,1), TenLSP NVARCHAR(50));
+    
+    INSERT INTO @ListTenLSP (TenLSP)
+    VALUES 
+        (N'Cà phê'), 
+        (N'Nước ép'), 
+        (N'Trà trái cây'), 
+        (N'Trà sữa'), 
+        (N'Đá xay'), 
+        (N'Matcha'), 
+        (N'Sữa chua'), 
+        (N'Cacao'), 
+        (N'Bánh');
+
+    -- Khai báo các biến theo đúng phân tích
+    DECLARE @count INT = 1;
+    DECLARE @max INT = 9;
+    DECLARE @maLSP CHAR(10);
+    DECLARE @tenLSP NVARCHAR(50);
+
+    -- =========================================================================
+    -- 2. Vòng lặp từ 1 đến @max (9) để tạo dữ liệu
+    -- =========================================================================
+    WHILE @count <= @max
+    BEGIN
+        -- Tạo mã định dạng LSP + số thứ tự (Đảm bảo 2 chữ số: LSP01, LSP02...)
+        SET @maLSP = 'LSP' + RIGHT('00' + CAST(@count AS VARCHAR), 2);
+
+        -- Lấy tên loại sản phẩm tương ứng với vòng lặp hiện tại
+        SELECT @tenLSP = TenLSP FROM @ListTenLSP WHERE ID = @count;
+
+        -- =====================================================================
+        -- 3. Xử lý ngoại lệ và chèn dữ liệu
+        -- =====================================================================
+        BEGIN TRY
+            INSERT INTO LOAISANPHAM (MaLSP, TenLSP)
+            VALUES (@maLSP, @tenLSP);
+        END TRY
+        BEGIN CATCH
+            -- Bắt lỗi trùng khóa (MaLSP) hoặc các lỗi khác
+            PRINT N'LỖI CHÈN TẠI MÃ ' + @maLSP + ': ' + ERROR_MESSAGE();
+        END CATCH
+
+        -- Tăng biến đếm (Luôn tăng để tránh lặp vô hạn nếu có 1 dòng bị lỗi)
+        SET @count = @count + 1;
+    END
+
+    PRINT N'Đã hoàn thành dump ' + CAST(@max AS NVARCHAR) + N' bản ghi vào bảng LOAISANPHAM!';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_NCC]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[dumpDL_NCC]
+    @SoLuong INT = 200
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- =========================================================================
+    -- 1. Khởi tạo các bảng, biến để lưu trữ dữ liệu nguồn
+    -- =========================================================================
+    DECLARE @phanDauTen TABLE (PhanDau NVARCHAR(50));
+    DECLARE @phanCuoiTen TABLE (PhanCuoi NVARCHAR(50));
+    DECLARE @linhVucHoatDong TABLE (LinhVuc NVARCHAR(50));
+    DECLARE @loaiHinhCongTy TABLE (LoaiHinh NVARCHAR(50));
+    DECLARE @duong TABLE (TenDuong NVARCHAR(100));
+    DECLARE @dauSoDienThoai TABLE (DauSo VARCHAR(3));
+
+    -- Đổ dữ liệu mẫu cho các thành phần tạo Tên Công Ty
+    INSERT INTO @loaiHinhCongTy VALUES (N'Công ty TNHH'), (N'Công ty Cổ phần');
+    
+    INSERT INTO @phanDauTen VALUES 
+        (N'Đại'), (N'Tân'), (N'Hòa'), (N'Thịnh'), (N'Vạn'), (N'Bình'), (N'Long'), 
+        (N'Tiến'), (N'An'), (N'Hoàng'), (N'Phú'), (N'Minh'), (N'Vĩnh'), (N'Nhật'), 
+        (N'Kim'), (N'Bảo'), (N'Hữu'), (N'Thái'), (N'Duy'), (N'Việt'), (N'Thế'), 
+        (N'Hải'), (N'Phong'), (N'Quốc'), (N'Nam'), (N'Trường'), (N'Thảo'), (N'Khôi');
+
+    INSERT INTO @phanCuoiTen VALUES 
+        (N'Phát'), (N'An'), (N'Gia'), (N'Long'), (N'Đạt'), (N'Minh'), (N'Việt'), 
+        (N'Khánh'), (N'Bảo'), (N'Thành'), (N'Quang'), (N'Khang'), (N'Hưng'), (N'Lộc'), 
+        (N'Thịnh'), (N'Vượng'), (N'Châu'), (N'Phương'), (N'Hải'), (N'Hiệp'), (N'Thắng');
+
+    INSERT INTO @linhVucHoatDong VALUES 
+        (N'Thương mại'), (N'Thương mại & Xuất nhập khẩu'), (N'Dịch vụ'), 
+        (N'Công nghệ'), (N'Sản xuất'), (N'Dịch vụ & Sản xuất');
+
+    -- Đổ dữ liệu mẫu cho Đầu số điện thoại
+    INSERT INTO @dauSoDienThoai VALUES 
+        ('032'), ('033'), ('034'), ('035'), ('036'), ('037'), ('038'), ('039'), 
+        ('086'), ('096'), ('097'), ('098'), ('070'), ('079'), ('089'), ('090'), ('093');
+
+    -- Đổ dữ liệu mẫu cho Tên đường
+    INSERT INTO @duong VALUES 
+        (N'Nguyễn Văn Linh'), (N'Phan Châu Trinh'), (N'Bạch Đằng'), (N'Trần Phú'), 
+        (N'Lê Duẩn'), (N'Hùng Vương'), (N'Nguyễn Hữu Thọ'), (N'Hàm Nghi'), 
+        (N'Lê Hồng Phong'), (N'Núi Thành'), (N'Võ Văn Kiệt'), (N'Phạm Văn Đồng'), 
+        (N'Châu Thị Vĩnh Tế'), (N'Tôn Thất Thiệp'), (N'Nguyễn Tất Thành'), (N'Lê Độ');
+
+    -- =========================================================================
+    -- 2. Khai báo biến xử lý vòng lặp
+    -- =========================================================================
+    DECLARE @STT INT = 1;
+    DECLARE @maNCC CHAR(6);
+    DECLARE @tenNCC NVARCHAR(100);
+    DECLARE @diaChiNCC NVARCHAR(150);
+    DECLARE @sdtNCC VARCHAR(10);
+
+    -- Biến tạm để ghép chuỗi
+    DECLARE @loaiHinh NVARCHAR(50), @phanDau NVARCHAR(50), @phanCuoi NVARCHAR(50), @linhVuc NVARCHAR(50);
+    DECLARE @tenDuong NVARCHAR(100), @quan NVARCHAR(50), @soNha INT;
+    DECLARE @dauSo VARCHAR(3);
+
+    -- =========================================================================
+    -- 3. Vòng lặp sinh dữ liệu
+    -- =========================================================================
+    WHILE @STT <= @SoLuong
+    BEGIN
+        -- Sinh Mã NCC: Dạng 'NCC' + 3 số (Để phù hợp với constraint CHAR(6) của DDL)
+        SET @maNCC = 'NCC' + RIGHT('000' + CAST(@STT AS VARCHAR), 3);
+
+        -- Random Tên Công Ty
+        SELECT TOP 1 @loaiHinh = LoaiHinh FROM @loaiHinhCongTy ORDER BY NEWID();
+        SELECT TOP 1 @phanDau = PhanDau FROM @phanDauTen ORDER BY NEWID();
+        SELECT TOP 1 @phanCuoi = PhanCuoi FROM @phanCuoiTen ORDER BY NEWID();
+        SELECT TOP 1 @linhVuc = LinhVuc FROM @linhVucHoatDong ORDER BY NEWID();
+        SET @tenNCC = @loaiHinh + ' ' + @phanDau + ' ' + @phanCuoi + ' ' + @linhVuc;
+
+        -- Random Địa chỉ
+        SELECT TOP 1 @tenDuong = TenDuong FROM @duong ORDER BY NEWID();
+        
+        -- Xác định Quận dựa theo Tên đường bằng CASE WHEN
+        SET @quan = CASE 
+            WHEN @tenDuong IN (N'Nguyễn Văn Linh', N'Phan Châu Trinh', N'Bạch Đằng', N'Trần Phú', N'Lê Duẩn', N'Hùng Vương', N'Nguyễn Hữu Thọ', N'Hàm Nghi', N'Lê Hồng Phong', N'Núi Thành') THEN N'Hải Châu'
+            WHEN @tenDuong IN (N'Võ Văn Kiệt', N'Phạm Văn Đồng', N'Châu Thị Vĩnh Tế', N'Tôn Thất Thiệp') THEN N'Sơn Trà'
+            WHEN @tenDuong IN (N'Nguyễn Tất Thành', N'Lê Độ') THEN N'Thanh Khê'
+            ELSE N'Hải Châu' -- Mặc định phòng hờ
+        END;
+
+        SET @soNha = ABS(CHECKSUM(NEWID())) % 999 + 1;
+        SET @diaChiNCC = N'Số ' + CAST(@soNha AS NVARCHAR) + N', Đường ' + @tenDuong + N', Quận ' + @quan + N', Đà Nẵng';
+
+        -- Random Số điện thoại
+        SELECT TOP 1 @dauSo = DauSo FROM @dauSoDienThoai ORDER BY NEWID();
+        SET @sdtNCC = @dauSo + RIGHT('0000000' + CAST(ABS(CHECKSUM(NEWID())) % 10000000 AS VARCHAR), 7);
+
+        -- =====================================================================
+        -- 4. Xử lý ngoại lệ và Insert dữ liệu
+        -- =====================================================================
+        BEGIN TRY
+            INSERT INTO NCC (MaNCC, TenNCC, DiaChiNCC, SDTNCC)
+            VALUES (@maNCC, @tenNCC, @diaChiNCC, @sdtNCC);
+
+            -- Nếu Insert thành công, không vướng ràng buộc UNIQUE (SDTNCC) thì mới tăng biến đếm
+            SET @STT = @STT + 1;
+        END TRY
+        BEGIN CATCH
+            -- Nếu bị lỗi (chủ yếu là trùng số điện thoại do ràng buộc UNIQUE), 
+            -- vòng lặp sẽ bỏ qua không tăng biến @STT, tiếp tục random lại ở vòng sau.
+            PRINT N'BỎ QUA DO LỖI HOẶC TRÙNG SĐT TẠI MÃ ' + @maNCC + ': ' + ERROR_MESSAGE();
+        END CATCH
+    END
+
+    PRINT N'Đã hoàn thành dump ' + CAST(@SoLuong AS NVARCHAR) + N' bản ghi vào bảng NCC!';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_NHANVIEN]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROC [dbo].[dumpDL_NHANVIEN]
+    @SoLuong INT = 1000000 -- Đặt số lượng bạn muốn test
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- 1. Khởi tạo các bảng biến để lưu dữ liệu nguồn
+    DECLARE @hoNV TABLE (ho NVARCHAR(50));
+    DECLARE @tenLotNV TABLE (tenLot NVARCHAR(50));
+    DECLARE @tenNV TABLE (ten NVARCHAR(50));
+    -- Thêm cột id để lát nữa chia đều đầu số điện thoại
+    DECLARE @dau_SDT TABLE (id INT IDENTITY(1,1), dauSo VARCHAR(3)); 
+
+    -- Thêm dữ liệu mẫu
+    INSERT INTO @hoNV VALUES (N'Nguyễn'), (N'Trần'), (N'Lê'), (N'Phạm'), (N'Hoàng'), (N'Vũ'), (N'Huỳnh'), (N'Phan'), (N'Dương'), (N'Đoàn');
+    INSERT INTO @tenLotNV VALUES (N'Văn'), (N'Khánh'), (N'Ngọc'), (N'Thanh'), (N'Bảo'), (N'Minh'), (N'Xuân'), (N'Thị'), (N'Hữu'), (N'Gia');
+    INSERT INTO @tenNV VALUES (N'Nam'), (N'Lan'), (N'Tú'), (N'Khoa'), (N'Phương'), (N'Anh'), (N'Ngân'), (N'Nhi'), (N'Tuấn'), (N'Linh');
+    INSERT INTO @dau_SDT (dauSo) VALUES ('032'), ('033'), ('034'), ('035'), ('036'), ('037'), ('038'), ('039'), ('086'), ('096'), ('097'), ('098'), ('070'), ('079'), ('090'), ('093');
+
+    -- 2. Khai báo các biến xử lý
+    DECLARE @i INT = 1;
+    DECLARE @maNV CHAR(10);
+    DECLARE @hoTen NVARCHAR(50);
+    DECLARE @ho NVARCHAR(50), @tenLot NVARCHAR(50), @ten NVARCHAR(50);
+    DECLARE @gioiTinh NVARCHAR(3);
+    DECLARE @SDT CHAR(10);
+    DECLARE @dauSo VARCHAR(3);
+    DECLARE @STK NVARCHAR(50);
+    DECLARE @ngaySinh DATETIME;
+    DECLARE @soNgayRandom INT;
+
+    -- 3. Tạo vòng lặp sinh dữ liệu
+    WHILE @i <= @SoLuong
+    BEGIN
+        SET @maNV = 'NV' + RIGHT('00000000' + CAST(@i AS VARCHAR), 8);
+
+        SELECT TOP 1 @ho = ho FROM @hoNV ORDER BY NEWID();
+        SELECT TOP 1 @tenLot = tenLot FROM @tenLotNV ORDER BY NEWID();
+        SELECT TOP 1 @ten = ten FROM @tenNV ORDER BY NEWID();
+        SET @hoTen = @ho + ' ' + @tenLot + ' ' + @ten;
+
+        IF (ABS(CHECKSUM(NEWID())) % 2 = 0) SET @gioiTinh = N'Nam'; ELSE SET @gioiTinh = N'Nữ';
+
+        SET @soNgayRandom = ABS(CHECKSUM(NEWID())) % 13514;
+        SET @ngaySinh = DATEADD(DAY, @soNgayRandom, '1970-01-01');
+
+        -- ==========================================
+        -- THUẬT TOÁN MỚI: CHỐNG TRÙNG LẶP TUYỆT ĐỐI
+        -- ==========================================
+        
+        -- Số điện thoại: Phân bổ đều qua 16 đầu số và dùng biến @i làm đuôi số
+        SELECT @dauSo = dauSo FROM @dau_SDT WHERE id = ((@i % 16) + 1);
+        SET @SDT = @dauSo + RIGHT('0000000' + CAST((@i / 16) + 1000000 AS VARCHAR), 7);
+
+        -- Số tài khoản: Sinh 1 số random 3 chữ số làm đầu + ghép trực tiếp biến @i làm đuôi
+        SET @STK = CAST(ABS(CHECKSUM(NEWID())) % 900 + 100 AS VARCHAR) + RIGHT('000000000' + CAST(@i AS VARCHAR), 9);
+
+        BEGIN TRY
+            INSERT INTO NHANVIEN (MaNV, TenNV, GioiTinh, NgaySinhNV, STK, SDTNV)
+            VALUES (@maNV, @hoTen, @gioiTinh, @ngaySinh, @STK, @SDT);
+
+            -- Chỉ tăng đếm khi thành công
+            SET @i = @i + 1; 
+        END TRY
+        BEGIN CATCH
+            -- Xóa lệnh tăng @i ở đây. Nếu gặp lỗi nó sẽ tự động thử lại ở cùng 1 giá trị @i.
+        END CATCH
+    END
+
+    PRINT N'Đã hoàn thành dump ' + CAST(@SoLuong AS NVARCHAR) + N' bản ghi Nhân Viên!';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_NVL]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROC [dbo].[dumpDL_NVL]
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- =========================================================================
+    -- 1. Khởi tạo dữ liệu mẫu và biến đếm
+    -- =========================================================================
+    -- Tạo cấu trúc lưu trữ tạm chứa sẵn danh sách dữ liệu thực tế (Đã bỏ DonGia)
+    DECLARE @TempData TABLE (
+        ID INT IDENTITY(1,1), -- Dùng để trích xuất tuần tự
+        TenNVL NVARCHAR(100),
+        DVT NVARCHAR(10)
+    );
+
+    -- Chèn 30 nguyên vật liệu phổ biến cho quán cafe / trà sữa (Chỉ còn Tên và DVT)
+    INSERT INTO @TempData (TenNVL, DVT)
+    VALUES 
+        (N'Cà phê Robusta', N'Kg'),
+        (N'Cà phê Arabica', N'Kg'),
+        (N'Trà đen', N'Kg'),
+        (N'Trà Oolong', N'Kg'),
+        (N'Trà lài (nhài)', N'Kg'),
+        (N'Sữa đặc', N'Hộp'),
+        (N'Sữa tươi không đường', N'Lít'),
+        (N'Kem béo Rich''s', N'Hộp'),
+        (N'Đường cát trắng', N'Kg'),
+        (N'Đường nước', N'Can'),
+        (N'Bột Cacao', N'Kg'),
+        (N'Bột Matcha', N'Kg'),
+        (N'Bột béo', N'Kg'),
+        (N'Trân châu đen', N'Kg'),
+        (N'Trân châu trắng 3Q', N'Kg'),
+        (N'Syrup Đào', N'Chai'),
+        (N'Syrup Vải', N'Chai'),
+        (N'Syrup Dâu', N'Chai'),
+        (N'Sinh tố Xoài', N'Chai'),
+        (N'Đào ngâm', N'Hộp'),
+        (N'Vải ngâm', N'Hộp'),
+        (N'Sữa chua', N'Hộp'),
+        (N'Nước cốt dừa', N'Lon'),
+        (N'Mật ong', N'Lít'),
+        (N'Chanh dây tươi', N'Kg'),
+        (N'Tắc (Quất) tươi', N'Kg'),
+        (N'Cà phê chồn', N'Kg'),
+        (N'Kem Base', N'Hộp'),
+        (N'Cốt trà bí đao', N'Lít'),
+        (N'Hạt chia', N'Kg');
+
+    -- Khai báo biến
+    DECLARE @count INT = 1; 
+    DECLARE @max INT; 
+    SELECT @max = COUNT(*) FROM @TempData; -- Tổng số lượng NVL trong danh sách mẫu (30 loại)
+
+    DECLARE @maNVL CHAR(10);
+    DECLARE @tenNVL NVARCHAR(100);
+    DECLARE @dvt NVARCHAR(10);
+
+    -- =========================================================================
+    -- 2. Vòng lặp WHILE từ 1 đến @max để tạo dữ liệu
+    -- =========================================================================
+    WHILE @count <= @max
+    BEGIN
+        -- Xử lý Mã NVL: Định dạng 'NVL' + 3 chữ số (VD: NVL001, NVL002...)
+        SET @maNVL = 'NVL' + RIGHT('000' + CAST(@count AS VARCHAR), 3);
+
+        -- Trích xuất tuần tự 1 dòng dữ liệu từ danh sách chuẩn bị sẵn
+        SELECT 
+            @tenNVL = TenNVL, 
+            @dvt = DVT
+        FROM @TempData 
+        WHERE ID = @count;
+
+        -- =====================================================================
+        -- Thực thi chèn và Xử lý ngoại lệ
+        -- =====================================================================
+        BEGIN TRY
+            -- Câu lệnh INSERT đã được loại bỏ DonGia
+            INSERT INTO NVL (MaNVL, TenNVL, DVT)
+            VALUES (@maNVL, @tenNVL, @dvt);
+        END TRY
+        BEGIN CATCH
+            -- In thông báo lỗi nếu trùng khóa chính (PK) hoặc vi phạm constraint
+            PRINT N'LỖI CHÈN TẠI MÃ ' + @maNVL + ': ' + ERROR_MESSAGE();
+        END CATCH
+
+        -- Tăng biến đếm lên 1 sau mỗi lần chèn (để vòng lặp tiếp tục và Mã NVL tịnh tiến)
+        SET @count = @count + 1;
+    END
+
+    PRINT N'Đã hoàn thành dump ' + CAST(@max AS NVARCHAR) + N' bản ghi vào bảng NVL!';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_SANPHAM]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROC [dbo].[dumpDL_SANPHAM]
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- =========================================================================
+    -- 1. Khởi tạo dữ liệu nguồn & biến đếm
+    -- =========================================================================
+    -- Lưu ý: Điều kiện tiên quyết là bảng LOAISANPHAM đã có dữ liệu từ LSP01 -> LSP09
+
+    -- Khởi tạo biến đếm
+    DECLARE @count INT = 1;
+
+    -- Tạo một cấu trúc lưu trữ tạm (Table Variable) chứa danh sách sản phẩm đã phân loại
+    DECLARE @TempSP TABLE (
+        ID INT IDENTITY(1,1), -- Số thứ tự dùng để trích xuất trong vòng lặp
+        TenSP NVARCHAR(30),
+        GiaSP DECIMAL(10,2),
+        MaLSP CHAR(10)
+    );
+
+    -- Chèn dữ liệu menu mẫu (Map đúng với MaLSP từ LSP01 đến LSP09)
+    INSERT INTO @TempSP (TenSP, GiaSP, MaLSP)
+    VALUES 
+        -- Nhóm LSP01: Cà phê
+        (N'Cà phê đen đá', 25000, 'LSP01'),
+        (N'Cà phê sữa đá', 29000, 'LSP01'),
+        (N'Bạc xỉu', 35000, 'LSP01'),
+        (N'Cà phê cốt dừa', 45000, 'LSP01'),
+        (N'Cà phê muối', 39000, 'LSP01'),
+
+        -- Nhóm LSP02: Nước ép
+        (N'Nước ép cam', 40000, 'LSP02'),
+        (N'Nước ép dưa hấu', 35000, 'LSP02'),
+        (N'Nước ép thơm', 35000, 'LSP02'),
+        (N'Nước ép ổi', 35000, 'LSP02'),
+
+        -- Nhóm LSP03: Trà trái cây
+        (N'Trà đào cam sả', 45000, 'LSP03'),
+        (N'Trà vải nhiệt đới', 45000, 'LSP03'),
+        (N'Trà dâu tằm', 40000, 'LSP03'),
+        (N'Trà chanh dây tuyết', 39000, 'LSP03'),
+
+        -- Nhóm LSP04: Trà sữa
+        (N'Trà sữa truyền thống', 35000, 'LSP04'),
+        (N'Trà sữa Oolong nướng', 40000, 'LSP04'),
+        (N'Trà sữa Thái xanh', 35000, 'LSP04'),
+        (N'Hồng trà macchiato', 42000, 'LSP04'),
+
+        -- Nhóm LSP05: Đá xay
+        (N'Cà phê đá xay', 49000, 'LSP05'),
+        (N'Caramel đá xay', 55000, 'LSP05'),
+        (N'Việt quất đá xay', 55000, 'LSP05'),
+
+        -- Nhóm LSP06: Matcha
+        (N'Matcha đá xay', 55000, 'LSP06'),
+        (N'Matcha latte', 45000, 'LSP06'),
+
+        -- Nhóm LSP07: Sữa chua
+        (N'Sữa chua đá', 25000, 'LSP07'),
+        (N'Sữa chua việt quất', 35000, 'LSP07'),
+        (N'Sữa chua hạt đác', 39000, 'LSP07'),
+
+        -- Nhóm LSP08: Cacao
+        (N'Cacao nóng', 35000, 'LSP08'),
+        (N'Cacao sữa đá', 35000, 'LSP08'),
+
+        -- Nhóm LSP09: Bánh
+        (N'Bánh sừng bò', 30000, 'LSP09'),
+        (N'Bánh Tiramisu', 45000, 'LSP09'),
+        (N'Bánh bông lan trứng muối', 50000, 'LSP09'),
+        (N'Bánh phô mai nướng', 40000, 'LSP09');
+
+    -- Đặt biến @max = Tổng số dòng trong dữ liệu tạm
+    DECLARE @max INT;
+    SELECT @max = COUNT(*) FROM @TempSP;
+
+    -- =========================================================================
+    -- 2. Vòng lặp WHILE từ 1 đến @max để tạo dữ liệu
+    -- =========================================================================
+    -- Khai báo các biến tạm trong vòng lặp
+    DECLARE @maSP CHAR(10);
+    DECLARE @tenSP NVARCHAR(30);
+    DECLARE @giaSP DECIMAL(10,2);
+    DECLARE @maLSP CHAR(10);
+
+    WHILE @count <= @max
+    BEGIN
+        -- Tạo mã sản phẩm tự động: 'SP' + 3 số (Ví dụ: SP001, SP015...)
+        SET @maSP = 'SP' + RIGHT('000' + CAST(@count AS VARCHAR), 3);
+
+        -- Đọc lần lượt 1 dòng từ @TempSP và gán vào các biến
+        SELECT 
+            @tenSP = TenSP, 
+            @giaSP = GiaSP, 
+            @maLSP = MaLSP
+        FROM @TempSP 
+        WHERE ID = @count;
+
+        -- =====================================================================
+        -- 3. Xử lý ngoại lệ và Thực thi chèn
+        -- =====================================================================
+        BEGIN TRY
+            INSERT INTO SANPHAM (MaSP, TenSP, GiaSP, MaLSP)
+            VALUES (@maSP, @tenSP, @giaSP, @maLSP);
+        END TRY
+        BEGIN CATCH
+            -- Bắt lỗi nếu MaLSP không hợp lệ (vi phạm khóa ngoại FK_SP_LSP) hoặc lỗi khác
+            PRINT N'LỖI CHÈN TẠI MÃ ' + @maSP + ': ' + ERROR_MESSAGE();
+        END CATCH
+
+        -- Tăng biến đếm
+        SET @count = @count + 1;
+    END
+
+    PRINT N'Đã hoàn thành dump ' + CAST(@max AS NVARCHAR) + N' bản ghi vào bảng SANPHAM!';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[dumpDL_VITRI]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROC [dbo].[dumpDL_VITRI]
+AS
+BEGIN
+    -- Bật NOCOUNT để giảm thiểu message báo số dòng bị ảnh hưởng, tăng hiệu năng
+    SET NOCOUNT ON;
+
+    -- =========================================================================
+    -- 1. Khởi tạo các bảng, biến để lưu trữ dữ liệu nguồn
+    -- =========================================================================
+    DECLARE @ListKhu TABLE (Khu NVARCHAR(10));
+    DECLARE @ListTrangThai TABLE (TrangThai NVARCHAR(10));
+
+    -- Đổ dữ liệu mẫu vào bảng tạm
+    INSERT INTO @ListKhu (Khu) VALUES (N'Ngoài sân'), (N'Tầng 1'), (N'Tầng 2');
+    INSERT INTO @ListTrangThai (TrangThai) VALUES (N'Trống'), (N'Đang có'), (N'Đã đặt');
+
+    DECLARE @count INT = 1;
+    DECLARE @max INT = 30; -- Số bản ghi max cần chèn theo yêu cầu
+
+    -- Khai báo các biến lưu dữ liệu cho từng vòng lặp
+    DECLARE @msBan CHAR(10);
+    DECLARE @kvBan NVARCHAR(10);
+    DECLARE @trangThai NVARCHAR(10); -- Chuẩn hóa độ dài theo DDL của bảng
+
+    -- =========================================================================
+    -- 2. Vòng lặp từ 1 đến @max (30) để tạo dữ liệu
+    -- =========================================================================
+    WHILE @count <= @max
+    BEGIN
+        -- Tạo mã bàn dạng "Ban" + 3 chữ số (VD: Ban001, Ban015, Ban030)
+        SET @msBan = 'Ban' + RIGHT('000' + CAST(@count AS VARCHAR), 3);
+
+        -- Random Khu vực bàn
+        SELECT TOP 1 @kvBan = Khu FROM @ListKhu ORDER BY NEWID();
+
+        -- Random Trạng thái
+        SELECT TOP 1 @trangThai = TrangThai FROM @ListTrangThai ORDER BY NEWID();
+
+        -- =====================================================================
+        -- 3. Xử lý ngoại lệ khi chèn dữ liệu
+        -- =====================================================================
+        BEGIN TRY
+            INSERT INTO VITRI (MSBan, KVBan, TrangThai)
+            VALUES (@msBan, @kvBan, @trangThai);
+
+            -- Chỉ tăng biến đếm khi insert thành công
+            SET @count = @count + 1;
+        END TRY
+        BEGIN CATCH
+            -- In thông báo lỗi nếu quá trình chèn thất bại (VD: Trùng khóa chính)
+            PRINT N'LỖI CHÈN TẠI MÃ ' + @msBan + ': ' + ERROR_MESSAGE();
+            
+            -- Ép tăng biến đếm để tránh lặp vô hạn nếu lỗi thuộc về logic/ràng buộc cứng
+            SET @count = @count + 1;
+        END CATCH
+    END
+
+    PRINT N'Đã hoàn thành dump ' + CAST(@max AS NVARCHAR) + N' bản ghi vào bảng VITRI!';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[sp_SuaKhachHang]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+--=========================================================================================================================================
+--=========================================================================================================================================
+
+/*
+=======================================================================
+* Tên module: sp_SuaKhachHang
+* Chức năng : Cập nhật thông tin khách hàng. Cho phép truyền NULL nếu không đổi.
+* Bảng tác động: KHACHHANG
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_SuaKhachHang] (
+    @MaKH CHAR(10),
+    @TenKH NVARCHAR(50) = NULL,
+    @NgaySinhKH DATETIME = NULL,
+    @DiaChiKH NVARCHAR(100) = NULL,
+    @SDTKH VARCHAR(10) = NULL,
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        SET @thongBao = N'';
+        SET @check = 0;
+
+        -- 1. Kiểm tra xem người dùng có truyền tham số nào vào không
+        IF @TenKH IS NULL AND @NgaySinhKH IS NULL AND @DiaChiKH IS NULL AND @SDTKH IS NULL
+        BEGIN
+            SET @thongBao = N'Không có thông tin mới nào được truyền vào để cập nhật!';
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END
+
+        -- 2. Kiểm tra khách hàng tồn tại (Bỏ check TrangThai vì bảng không có)
+        IF NOT EXISTS (SELECT 1 FROM KHACHHANG WHERE MaKH = @MaKH)
+        BEGIN
+            SET @thongBao = N'Khách hàng không tồn tại trong hệ thống!';
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END
+
+        -- 3. Kiểm tra ngày sinh (nếu có truyền vào)
+        IF @NgaySinhKH IS NOT NULL AND @NgaySinhKH >= GETDATE()
+        BEGIN
+            SET @thongBao = N'Ngày sinh cập nhật không hợp lệ (Không được ở tương lai)!';
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END
+
+        -- 4. Kiểm tra SĐT (nếu có truyền vào)
+        IF @SDTKH IS NOT NULL 
+        BEGIN
+            -- Kiểm tra định dạng 10 số
+            IF LEN(@SDTKH) <> 10 OR @SDTKH LIKE '%[^0-9]%'
+            BEGIN
+                SET @thongBao = N'Số điện thoại không hợp lệ (Phải đúng 10 chữ số)!';
+                ROLLBACK TRANSACTION;
+                RETURN;
+            END
+
+            -- Kiểm tra SĐT có bị trùng với khách khác không
+            IF EXISTS (SELECT 1 FROM KHACHHANG WHERE SDTKH = @SDTKH AND MaKH != @MaKH)
+            BEGIN
+                SET @thongBao = N'Số điện thoại cập nhật đã bị trùng với một khách hàng khác!';
+                ROLLBACK TRANSACTION;
+                RETURN;
+            END
+        END
+
+        -- 5. Thực hiện UPDATE gộp 1 lần (Tối ưu hiệu năng)
+        -- ISNULL(@ThamSo, Cột_Cũ) sẽ giữ nguyên dữ liệu cũ nếu tham số truyền vào là NULL
+        UPDATE KHACHHANG 
+        SET 
+            TenKH = ISNULL(@TenKH, TenKH),
+            NgaySinhKH = ISNULL(@NgaySinhKH, NgaySinhKH),
+            DiaChiKH = ISNULL(@DiaChiKH, DiaChiKH),
+            SDTKH = ISNULL(@SDTKH, SDTKH)
+        WHERE MaKH = @MaKH;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Cập nhật thông tin khách hàng thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION;
+        SET @thongBao = N'LỖI: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_SuaNCC]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--=======================================================================================
+--============================================================================================
+/*
+=======================================================================
+* Tên module: sp_SuaNCC
+* Chức năng : Cập nhật thông tin Nhà cung cấp. Loại trừ kiểm tra trùng lặp 
+*             SĐT với chính NCC đó. Hỗ trợ cập nhật một phần (Partial Update).
+* Bảng tác động: NCC
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_SuaNCC] (
+    @MaNCC CHAR(6),
+    @TenNCC NVARCHAR(100) = NULL,
+    @DiaChiNCC NVARCHAR(150) = NULL,
+    @SDTNCC VARCHAR(10) = NULL,
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    BEGIN TRY
+        -- 1. Kiểm tra xem có thông tin nào được truyền vào để sửa không
+        IF @TenNCC IS NULL AND @DiaChiNCC IS NULL AND @SDTNCC IS NULL
+        BEGIN
+            SET @thongBao = N'Lỗi: Không có thông tin mới nào được truyền vào để cập nhật!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra Nhà cung cấp có tồn tại không
+        IF NOT EXISTS (SELECT 1 FROM NCC WHERE MaNCC = @MaNCC)
+        BEGIN
+            SET @thongBao = N'Lỗi: Không tìm thấy Nhà cung cấp cần cập nhật!';
+            RETURN;
+        END
+
+        -- 3. Kiểm tra trùng lặp Số điện thoại (Chỉ kiểm tra nếu có truyền SĐT mới vào)
+        IF @SDTNCC IS NOT NULL AND EXISTS (SELECT 1 FROM NCC WHERE SDTNCC = @SDTNCC AND MaNCC <> @MaNCC)
+        BEGIN
+            SET @thongBao = N'Lỗi: Số điện thoại cập nhật đã thuộc về một đối tác khác!';
+            RETURN;
+        END
+
+        -- 4. Tiến hành cập nhật
+        BEGIN TRANSACTION;
+        
+        UPDATE NCC
+        SET TenNCC = ISNULL(@TenNCC, TenNCC),
+            DiaChiNCC = ISNULL(@DiaChiNCC, DiaChiNCC),
+            SDTNCC = ISNULL(@SDTNCC, SDTNCC)
+        WHERE MaNCC = @MaNCC;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Cập nhật thông tin Nhà cung cấp thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_SuaNhanVien]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--===============================================================================================
+--===============================================================================================
+
+/*
+=======================================================================
+* Tên module: sp_SuaNhanVien
+* Chức năng : Cập nhật thông tin nhân viên. Loại trừ kiểm tra trùng lặp 
+* thông tin với chính bản thân nhân viên đó. Đồng bộ cấu trúc OUTPUT.
+* Bảng tác động: NHANVIEN
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_SuaNhanVien] (
+    @MaNV CHAR(10),
+    @TenNV NVARCHAR(50),
+    @GioiTinh NVARCHAR(3),
+    @NgaySinhNV DATETIME,
+    @STK NVARCHAR(50), -- Đồng bộ kiểu dữ liệu với bảng
+    @SDTNV CHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT, -- Đồng bộ kiến trúc trả về
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    BEGIN TRY
+        -- 1. Kiểm tra nhân viên có tồn tại không
+        IF NOT EXISTS (SELECT 1 FROM NHANVIEN WHERE MaNV = @MaNV)
+        BEGIN
+            SET @thongBao = N'Lỗi: Không tìm thấy nhân viên cần sửa!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra trùng lặp (Loại trừ chính nhân viên đang sửa)
+        IF EXISTS (SELECT 1 FROM NHANVIEN WHERE SDTNV = @SDTNV AND MaNV <> @MaNV)
+        BEGIN
+            SET @thongBao = N'Lỗi: Số điện thoại này đã được đăng ký cho nhân viên khác!';
+            RETURN;
+        END
+
+        IF @STK IS NOT NULL AND EXISTS (SELECT 1 FROM NHANVIEN WHERE STK = @STK AND MaNV <> @MaNV)
+        BEGIN
+            SET @thongBao = N'Lỗi: Số tài khoản này đã được đăng ký cho nhân viên khác!';
+            RETURN;
+        END
+
+        -- 3. Tiến hành cập nhật
+        BEGIN TRANSACTION;
+        
+        UPDATE NHANVIEN
+        SET TenNV = @TenNV,
+            GioiTinh = @GioiTinh,
+            NgaySinhNV = @NgaySinhNV,
+            STK = @STK,
+            SDTNV = @SDTNV
+        WHERE MaNV = @MaNV;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Cập nhật thông tin nhân viên thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        -- Nếu có lỗi xảy ra và giao dịch đang mở thì Rollback
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_SuaNVL]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE   PROCEDURE [dbo].[sp_SuaNVL] (
+    @MaNVL CHAR(6),
+    @TenNVL NVARCHAR(100) = NULL,
+    @DVT NVARCHAR(10) = NULL,
+    @thongbao NVARCHAR(500) OUTPUT,
+    @ret_val BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET NOCOUNT ON;
+    SET @ret_val = 0; SET @thongbao = N'';
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        -- 1. Kiểm tra tồn tại
+        IF NOT EXISTS (SELECT 1 FROM NVL WHERE MaNVL = @MaNVL)
+        BEGIN
+            SET @thongbao = N'Lỗi: Không tìm thấy Nguyên vật liệu cần cập nhật!';
+            ROLLBACK TRANSACTION; RETURN;
+        END
+        -- 2. Cập nhật linh hoạt (Bỏ DonGia)
+        UPDATE NVL
+        SET TenNVL = ISNULL(@TenNVL, TenNVL),
+            DVT = ISNULL(@DVT, DVT)
+        WHERE MaNVL = @MaNVL;
+
+        COMMIT TRANSACTION;
+        SET @thongbao = N'Cập nhật thông tin Nguyên vật liệu thành công!';
+        SET @ret_val = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        SET @thongbao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @ret_val = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_SuaSanPham]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+--==================================================================================
+--=================================================================================
+/*
+=======================================================================
+* Tên module: sp_SuaSanPham
+* Chức năng : Cập nhật thông tin (Tên, Giá, Loại) của sản phẩm đã có.
+*             Cho phép truyền NULL nếu không muốn thay đổi cột đó.
+* Bảng tác động: SANPHAM
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_SuaSanPham] (
+    @MaSP CHAR(20),             -- Đồng bộ CHAR(20)
+    @TenSP NVARCHAR(50) = NULL, -- Đồng bộ NVARCHAR(50), gán mặc định NULL
+    @GiaSP MONEY = NULL,        -- Đồng bộ MONEY, gán mặc định NULL
+    @MaLSP VARCHAR(10) = NULL,  -- Đồng bộ VARCHAR(10), gán mặc định NULL
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    BEGIN TRY
+        -- 1. Kiểm tra xem có truyền tham số nào vào để sửa không
+        IF @TenSP IS NULL AND @GiaSP IS NULL AND @MaLSP IS NULL
+        BEGIN
+            SET @thongBao = N'Lỗi: Không có thông tin mới nào được truyền vào để cập nhật!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra Sản phẩm có tồn tại không
+        IF NOT EXISTS (SELECT 1 FROM SANPHAM WHERE MaSP = @MaSP)
+        BEGIN
+            SET @thongBao = N'Lỗi: Không tìm thấy sản phẩm cần cập nhật!';
+            RETURN;
+        END
+
+        -- 3. Kiểm tra Giá bán (nếu có truyền vào cập nhật)
+        IF @GiaSP IS NOT NULL AND @GiaSP < 0
+        BEGIN
+            SET @thongBao = N'Lỗi: Giá bán sản phẩm không được là số âm!';
+            RETURN;
+        END
+
+        -- 4. Kiểm tra Loại sản phẩm (Khóa ngoại, nếu có thay đổi)
+        IF @MaLSP IS NOT NULL AND NOT EXISTS (SELECT 1 FROM LOAISANPHAM WHERE MaLSP = @MaLSP)
+        BEGIN
+            SET @thongBao = N'Lỗi: Mã Loại Sản Phẩm không hợp lệ hoặc không tồn tại!';
+            RETURN;
+        END
+
+        -- 5. Tiến hành cập nhật
+        BEGIN TRANSACTION;
+        
+        -- Dùng ISNULL để giữ lại giá trị cũ nếu tham số truyền vào là NULL
+        UPDATE SANPHAM
+        SET TenSP = ISNULL(@TenSP, TenSP),
+            GiaSP = ISNULL(@GiaSP, GiaSP),
+            MaLSP = ISNULL(@MaLSP, MaLSP)
+        WHERE MaSP = @MaSP;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Cập nhật thông tin sản phẩm thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemCTHD_Ban]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+/*
+=======================================================================
+* Tên module: sp_ThemCTHD_Ban
+* Chức năng : Thêm món vào Hóa đơn bán. Tính thành tiền tự động qua 
+*             Computed Column và CỘNG DỒN Tổng Tiền cho vỏ hóa đơn.
+* Bảng tác động: CTHD_BAN, HOADON_BAN
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_ThemCTHD_Ban] (
+    @MaBill CHAR(20),    
+    @MaSP CHAR(20),      
+    @SoLuong INT,
+    @DonGiaSP MONEY,      
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        SET @thongBao = N''; 
+        SET @check = 0;
+
+        -- 1. Kiểm tra tồn tại hóa đơn
+        IF NOT EXISTS (SELECT 1 FROM HOADON_BAN WHERE MaBill = @MaBill)
+        BEGIN SET @thongBao = N'Lỗi: Hóa đơn bán (Bill) không tồn tại!'; ROLLBACK TRAN; RETURN; END
+
+        -- 2. Kiểm tra tồn tại sản phẩm
+        IF NOT EXISTS (SELECT 1 FROM SANPHAM WHERE MaSP = @MaSP)
+        BEGIN SET @thongBao = N'Lỗi: Sản phẩm không tồn tại trong Menu!'; ROLLBACK TRAN; RETURN; END
+
+        -- 3. Kiểm tra trùng lặp món trong cùng 1 bill
+        IF EXISTS (SELECT 1 FROM CTHD_BAN WHERE MaBill = @MaBill AND MaSP = @MaSP)
+        BEGIN SET @thongBao = N'Lỗi: Món này đã có trong Bill. Vui lòng cập nhật số lượng!'; ROLLBACK TRAN; RETURN; END
+
+        -- 4. Ràng buộc dữ liệu
+        IF @SoLuong <= 0 OR @DonGiaSP < 0
+        BEGIN SET @thongBao = N'Lỗi: Số lượng và Giá bán phải lớn hơn 0!'; ROLLBACK TRAN; RETURN; END
+
+        -- 5. Chèn dữ liệu (Sử dụng DonGiaSP theo đúng bảng CTHD_BAN)
+        INSERT INTO CTHD_BAN (MaBill, MaSP, SoLuong, DonGiaSP)
+        VALUES (@MaBill, @MaSP, @SoLuong, @DonGiaSP);
+
+        -- 6. CỘNG DỒN TỔNG TIỀN (Sửa từ TongCong thành TongTien để khớp với database thực tế)
+        UPDATE HOADON_BAN
+        SET TongTien = TongTien + (@SoLuong * @DonGiaSP)
+        WHERE MaBill = @MaBill;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Đã thêm món vào hóa đơn thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        SET @thongBao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemCTHD_Nhap]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--========================================================
+--==========================================================
+/*
+=======================================================================
+* Tên module: sp_ThemCTHD_Nhap
+* Chức năng : Thêm chi tiết mặt hàng vào hóa đơn nhập. Tính thành tiền,
+*             Cộng dồn Tổng Tiền cho vỏ hóa đơn.
+* Bảng tác động: CTHD_NHAP, HOADON_NHAP
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_ThemCTHD_Nhap] (
+    @MaHD_NH CHAR(10),
+    @MaNVL CHAR(6), 
+    @SoLuong INT,
+    @DonGiaNVL DECIMAL(18,2), -- Đã khớp với bảng CTHD_NHAP
+    @HSD DATETIME,
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        SET @thongBao = N''; 
+        SET @check = 0;
+
+        IF NOT EXISTS (SELECT 1 FROM HOADON_NHAP WHERE MaHD_NH = @MaHD_NH)
+        BEGIN SET @thongBao = N'Lỗi: Hóa đơn nhập không tồn tại!'; ROLLBACK TRAN; RETURN; END
+
+        IF NOT EXISTS (SELECT 1 FROM NVL WHERE MaNVL = @MaNVL)
+        BEGIN SET @thongBao = N'Lỗi: Nguyên vật liệu không tồn tại!'; ROLLBACK TRAN; RETURN; END
+
+        IF EXISTS (SELECT 1 FROM CTHD_NHAP WHERE MaHD_NH = @MaHD_NH AND MaNVL = @MaNVL)
+        BEGIN SET @thongBao = N'Lỗi: Nguyên vật liệu đã có trong hóa đơn!'; ROLLBACK TRAN; RETURN; END
+
+        IF @SoLuong <= 0 OR @DonGiaNVL < 0
+        BEGIN SET @thongBao = N'Lỗi: Số lượng/Đơn giá không hợp lệ!'; ROLLBACK TRAN; RETURN; END
+
+        -- FIX LỖI 271: Chèn DonGiaNVL, để CSDL tự tính ThanhTien
+        INSERT INTO CTHD_NHAP (MaHD_NH, MaNVL, SoLuong, DonGiaNVL, HSD)
+        VALUES (@MaHD_NH, @MaNVL, @SoLuong, @DonGiaNVL, @HSD);
+
+        -- Tính tay biến này để cộng dồn lên vỏ hóa đơn cha
+        DECLARE @ThanhTien DECIMAL(18,2) = @SoLuong * @DonGiaNVL;
+        UPDATE HOADON_NHAP
+        SET TongTien = TongTien + @ThanhTien
+        WHERE MaHD_NH = @MaHD_NH;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm chi tiết nhập thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        SET @thongBao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemHoaDonBan]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--===================================================================
+--===================================================================
+
+/*
+=======================================================================
+* Tên module: sp_ThemHoaDonBan
+* Chức năng : Tạo vỏ hóa đơn bán hàng (Mở bàn). Tự động sinh mã Bill 
+*             (dài 18 ký tự) và cập nhật trạng thái bàn thành 'Có khách'.
+*             Chặn mở Bill nếu bàn đang không trống.
+* Bảng tác động: HOADON_BAN, VITRI
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_ThemHoaDonBan] (
+    @PTThanhToan NVARCHAR(50),
+    @TGBAN DATETIME,
+    @MaKH CHAR(10) = NULL,
+    @MaNV CHAR(10),
+    @MSBAN CHAR(10),
+    @MaBill_Out CHAR(20) OUTPUT, -- Đã sửa thành CHAR(20) cho khớp DB
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        SET @thongBao = N''; 
+        SET @check = 0;
+
+        -- 1. Kiểm tra Khóa ngoại và Ràng buộc thời gian
+        IF NOT EXISTS (SELECT 1 FROM NHANVIEN WHERE MaNV = @MaNV)
+        BEGIN SET @thongBao = N'Lỗi: Nhân viên không tồn tại!'; ROLLBACK TRAN; RETURN; END
+
+        IF @MaKH IS NOT NULL AND NOT EXISTS (SELECT 1 FROM KHACHHANG WHERE MaKH = @MaKH)
+        BEGIN SET @thongBao = N'Lỗi: Khách hàng không tồn tại!'; ROLLBACK TRAN; RETURN; END
+
+        IF NOT EXISTS (SELECT 1 FROM VITRI WHERE MSBAN = @MSBAN)
+        BEGIN SET @thongBao = N'Lỗi: Mã số bàn không tồn tại trong sơ đồ quán!'; ROLLBACK TRAN; RETURN; END
+
+        IF @TGBAN > GETDATE()
+        BEGIN SET @thongBao = N'Lỗi: Thời gian bán không được ở tương lai!'; ROLLBACK TRAN; RETURN; END
+
+        -- 2. Kiểm tra trạng thái bàn (Phải là 'Trống' mới được mở Bill)
+        -- Lưu ý: Trong các script trước, chúng ta dùng N'Trống', N'Đang có', N'Đã đặt'
+        IF EXISTS (SELECT 1 FROM VITRI WHERE MSBAN = @MSBAN AND TrangThai <> N'Trống')
+        BEGIN SET @thongBao = N'Từ chối: Bàn này hiện đang có khách hoặc đã được đặt trước!'; ROLLBACK TRAN; RETURN; END
+
+        -- 3. Phát sinh mã Bill tự động (Đảm bảo >= 18 ký tự theo chuẩn CHECK CONSTRAINT)
+        -- Công thức: 'HDB' (3 ký tự) + 15 số = 18 ký tự
+        DECLARE @max_ma CHAR(20);
+        SELECT @max_ma = MAX(MaBILL) FROM HOADON_BAN;
+        
+        -- Cắt lấy 15 ký tự số cuối cùng (Dùng BIGINT vì số quá lớn)
+        SET @max_ma = ISNULL(RIGHT(@max_ma, 15), '000000000000000');
+        SET @MaBill_Out = 'HDB' + RIGHT('000000000000000' + CAST(CAST(@max_ma AS BIGINT) + 1 AS VARCHAR), 15);
+
+        -- 4. Insert vỏ hóa đơn bán (Gán tạm TongTien = 0)
+        INSERT INTO HOADON_BAN (MaBILL, TongTien, PTThanhToan, TGBAN, MaKH, MaNV, MSBAN)
+        VALUES (@MaBill_Out, 0, @PTThanhToan, @TGBAN, @MaKH, @MaNV, @MSBAN);
+
+        -- 5. Cập nhật trạng thái bàn sang "Có khách"
+        UPDATE VITRI SET TrangThai = N'Có khách' WHERE MSBAN = @MSBAN;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Mở bàn và tạo vỏ hóa đơn bán thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        SET @thongBao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemHoaDonNhap]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_ThemHoaDonNhap] (
+    @MaNV CHAR(10),
+    @MaNCC CHAR(6), -- Đã sửa lại cho khớp với bảng NCC (CHAR 6)
+    @NgayLap DATETIME,
+    @PTThanhToan CHAR(10),
+    @ThueVAT DECIMAL(5,2) = 0.1,
+    @MaHD_NH_Out CHAR(10) OUTPUT, -- Biến trả về mã HĐ vừa tạo để dùng cho CTHD
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        SET @thongBao = N''; 
+        SET @check = 0;
+
+        -- 1. Kiểm tra Khóa ngoại
+        IF NOT EXISTS (SELECT 1 FROM NHANVIEN WHERE MaNV = @MaNV)
+        BEGIN 
+            SET @thongBao = N'Lỗi: Nhân viên không tồn tại trong hệ thống!'; 
+            ROLLBACK TRAN; 
+            RETURN; 
+        END
+
+        IF NOT EXISTS (SELECT 1 FROM NCC WHERE MaNCC = @MaNCC)
+        BEGIN 
+            SET @thongBao = N'Lỗi: Nhà cung cấp không tồn tại!'; 
+            ROLLBACK TRAN; 
+            RETURN; 
+        END
+
+        -- 2. Kiểm tra tính hợp lệ của Ngày lập
+        IF @NgayLap > GETDATE()
+        BEGIN 
+            SET @thongBao = N'Lỗi: Ngày lập hóa đơn không được vượt quá thời gian hiện tại!'; 
+            ROLLBACK TRAN; 
+            RETURN; 
+        END
+
+        -- 3. Phát sinh mã Hóa đơn tự động (HDN + 7 số)
+        DECLARE @max_ma CHAR(10);
+        SELECT @max_ma = MAX(MaHD_NH) FROM HOADON_NHAP;
+        
+        SET @max_ma = ISNULL(RIGHT(@max_ma, 7), '0000000');
+        SET @MaHD_NH_Out = 'HDN' + RIGHT('0000000' + CAST(CAST(@max_ma AS INT) + 1 AS VARCHAR), 7);
+
+        -- 4. Thêm "Vỏ" hóa đơn vào CSDL (Tổng tiền tạm gán = 0)
+        INSERT INTO HOADON_NHAP (MaHD_NH, MaNV, MaNCC, NgayLap, PTThanhToan, TongTien, ThueVAT)
+        VALUES (@MaHD_NH_Out, @MaNV, @MaNCC, @NgayLap, @PTThanhToan, 0, @ThueVAT);
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Tạo vỏ hóa đơn nhập thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        -- Bắt lỗi an toàn
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemKhachHang]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_ThemKhachHang] (
+    @TenKH NVARCHAR(50),
+    @NgaySinhKH DATETIME,
+    @DiaChiKH NVARCHAR(100),
+    @SDTKH VARCHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    -- Thiết lập mức cô lập giao dịch cao nhất để tránh đụng độ dữ liệu
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- 1. Kiểm tra dữ liệu rỗng
+    IF @TenKH IS NULL OR @SDTKH IS NULL OR @DiaChiKH IS NULL
+    BEGIN
+        SET @thongBao = N'Tên, địa chỉ và số điện thoại khách hàng không được để trống!';
+        RETURN;
+    END
+
+    -- 2. Kiểm tra định dạng số điện thoại (Phải đúng 10 số, không chứa ký tự chữ)
+    IF LEN(@SDTKH) <> 10 OR @SDTKH LIKE '%[^0-9]%'
+    BEGIN
+        SET @thongBao = N'Số điện thoại không hợp lệ (phải đúng 10 chữ số)!';
+        RETURN;
+    END
+
+    -- 3. Kiểm tra ngày sinh hợp lệ (Phải nhỏ hơn ngày hiện tại)
+    IF @NgaySinhKH >= GETDATE()
+    BEGIN
+        SET @thongBao = N'Ngày sinh không hợp lệ!';
+        RETURN;
+    END
+
+    -- 4. Kiểm tra số điện thoại đã tồn tại chưa (So sánh trực tiếp nguyên bản)
+    IF EXISTS (SELECT 1 FROM KHACHHANG WHERE SDTKH = @SDTKH)
+    BEGIN
+        SET @thongBao = N'Số điện thoại đã tồn tại trong hệ thống!';
+        RETURN;
+    END
+
+    BEGIN TRANSACTION
+    BEGIN TRY
+        -- 5. Phát sinh mã khách hàng tự động (Định dạng: KH + 8 số = 10 ký tự)
+        DECLARE @max_maKH CHAR(10), @new_maKH CHAR(10);
+        SELECT @max_maKH = MAX(MaKH) FROM KHACHHANG;
+        
+        -- Nếu chưa có dữ liệu, gán gốc là 00000000, có rồi thì cắt 8 số cuối
+        SET @max_maKH = ISNULL(RIGHT(@max_maKH, 8), '00000000');
+        
+        -- Cộng thêm 1 vào mã lớn nhất hiện tại
+        SET @new_maKH = 'KH' + RIGHT('00000000' + CAST(CAST(@max_maKH AS INT) + 1 AS VARCHAR), 8);
+
+        -- 6. Thực hiện Insert dữ liệu vào bảng
+        INSERT INTO KHACHHANG (MaKH, TenKH, NgaySinhKH, DiaChiKH, SDTKH)
+        VALUES (@new_maKH, @TenKH, @NgaySinhKH, @DiaChiKH, @SDTKH);
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm khách hàng thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION;
+        SET @thongBao = N'Lỗi khi thêm khách hàng: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemKhachHang_MaHoa]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_ThemKhachHang_MaHoa] (
+    @TenKH NVARCHAR(50),
+    @NgaySinhKH DATETIME,
+    @DiaChiKH NVARCHAR(100),
+    @SDTKH VARCHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    IF @TenKH IS NULL OR @SDTKH IS NULL OR @DiaChiKH IS NULL
+    BEGIN
+        SET @thongBao = N'Tên, địa chỉ và số điện thoại khách hàng không được để trống!';
+        RETURN;
+    END
+
+    IF LEN(@SDTKH) <> 10 OR @SDTKH LIKE '%[^0-9]%'
+    BEGIN
+        SET @thongBao = N'Số điện thoại không hợp lệ, phải đúng 10 chữ số!';
+        RETURN;
+    END
+
+    IF @NgaySinhKH >= GETDATE()
+    BEGIN
+        SET @thongBao = N'Ngày sinh không hợp lệ!';
+        RETURN;
+    END
+
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        OPEN SYMMETRIC KEY SK_KHACHHANG
+        DECRYPTION BY CERTIFICATE Cert_KHACHHANG;
+
+        IF EXISTS (
+            SELECT 1 
+            FROM KHACHHANG 
+            WHERE CONVERT(VARCHAR(10), DecryptByKey(SDTKH)) = @SDTKH
+        )
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_KHACHHANG;
+            ROLLBACK TRANSACTION;
+            SET @thongBao = N'Số điện thoại đã tồn tại trong hệ thống!';
+            RETURN;
+        END
+
+        DECLARE @max_maKH CHAR(10), @new_maKH CHAR(10);
+
+        SELECT @max_maKH = MAX(MaKH) 
+        FROM KHACHHANG;
+
+        SET @max_maKH = ISNULL(RIGHT(@max_maKH, 8), '00000000');
+        SET @new_maKH = 'KH' + RIGHT('00000000' + CAST(CAST(@max_maKH AS INT) + 1 AS VARCHAR), 8);
+
+        INSERT INTO KHACHHANG (MaKH, TenKH, NgaySinhKH, DiaChiKH, SDTKH)
+        VALUES (
+            @new_maKH,
+            @TenKH,
+            @NgaySinhKH,
+            EncryptByKey(Key_GUID('SK_KHACHHANG'), CONVERT(NVARCHAR(100), @DiaChiKH)),
+            EncryptByKey(Key_GUID('SK_KHACHHANG'), CONVERT(VARCHAR(10), @SDTKH))
+        );
+
+        CLOSE SYMMETRIC KEY SK_KHACHHANG;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm khách hàng thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+        IF EXISTS (
+            SELECT 1 
+            FROM sys.openkeys 
+            WHERE key_name = 'SK_KHACHHANG'
+        )
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_KHACHHANG;
+        END
+
+        SET @thongBao = N'Lỗi khi thêm khách hàng: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemNCC]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+/*
+=======================================================================
+* Tên module: sp_ThemNCC
+* Chức năng : Thêm hồ sơ Nhà cung cấp mới. Đảm bảo Mã NCC và SĐT 
+* là duy nhất. Đồng bộ chuẩn OUTPUT và TRANSACTION.
+* Bảng tác động: NCC
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_ThemNCC] (
+    @MaNCC CHAR(6),
+    @TenNCC NVARCHAR(100),
+    @DiaChiNCC NVARCHAR(150),
+    @SDTNCC VARCHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- 0. Kiểm tra dữ liệu bắt buộc (NOT NULL)
+    IF @MaNCC IS NULL OR @TenNCC IS NULL OR @DiaChiNCC IS NULL OR @SDTNCC IS NULL
+    BEGIN
+        SET @thongBao = N'Lỗi: Tất cả các thông tin của Nhà cung cấp đều bắt buộc, không được để trống!';
+        RETURN;
+    END
+
+    BEGIN TRY
+        -- 1. Kiểm tra trùng lặp Khóa chính (Mã NCC)
+        IF EXISTS (SELECT 1 FROM NCC WHERE MaNCC = @MaNCC)
+        BEGIN
+            SET @thongBao = N'Lỗi: Mã Nhà cung cấp này đã tồn tại trong hệ thống!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra trùng lặp Số điện thoại (Ràng buộc UNIQUE)
+        IF EXISTS (SELECT 1 FROM NCC WHERE SDTNCC = @SDTNCC)
+        BEGIN
+            SET @thongBao = N'Lỗi: Số điện thoại này đã được đăng ký cho một Nhà cung cấp khác!';
+            RETURN;
+        END
+
+        -- 3. Tiến hành thêm dữ liệu
+        BEGIN TRANSACTION;
+        
+        INSERT INTO NCC (MaNCC, TenNCC, DiaChiNCC, SDTNCC)
+        VALUES (@MaNCC, @TenNCC, @DiaChiNCC, @SDTNCC);
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm Nhà cung cấp mới thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        -- Bắt các lỗi ràng buộc CHECK từ database (như chứa chữ cái trong SĐT)
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemNCC_MaHoa]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_ThemNCC_MaHoa] (
+    @MaNCC CHAR(6),
+    @TenNCC NVARCHAR(100),
+    @DiaChiNCC NVARCHAR(150),
+    @SDTNCC VARCHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    IF @MaNCC IS NULL OR @TenNCC IS NULL OR @DiaChiNCC IS NULL OR @SDTNCC IS NULL
+    BEGIN
+        SET @thongBao = N'Tất cả thông tin nhà cung cấp đều bắt buộc, không được để trống!';
+        RETURN;
+    END
+
+    IF LEN(@SDTNCC) <> 10 OR @SDTNCC LIKE '%[^0-9]%'
+    BEGIN
+        SET @thongBao = N'Số điện thoại nhà cung cấp không hợp lệ!';
+        RETURN;
+    END
+
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        OPEN SYMMETRIC KEY SK_NCC
+        DECRYPTION BY CERTIFICATE Cert_NCC;
+
+        IF EXISTS (SELECT 1 FROM NCC WHERE MaNCC = @MaNCC)
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_NCC;
+            ROLLBACK TRANSACTION;
+            SET @thongBao = N'Mã nhà cung cấp đã tồn tại trong hệ thống!';
+            RETURN;
+        END
+
+        IF EXISTS (
+            SELECT 1 
+            FROM NCC 
+            WHERE CONVERT(VARCHAR(10), DecryptByKey(SDTNCC)) = @SDTNCC
+        )
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_NCC;
+            ROLLBACK TRANSACTION;
+            SET @thongBao = N'Số điện thoại đã được đăng ký cho nhà cung cấp khác!';
+            RETURN;
+        END
+
+        INSERT INTO NCC (MaNCC, TenNCC, DiaChiNCC, SDTNCC)
+        VALUES (
+            @MaNCC,
+            @TenNCC,
+            EncryptByKey(Key_GUID('SK_NCC'), CONVERT(NVARCHAR(150), @DiaChiNCC)),
+            EncryptByKey(Key_GUID('SK_NCC'), CONVERT(VARCHAR(10), @SDTNCC))
+        );
+
+        CLOSE SYMMETRIC KEY SK_NCC;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm nhà cung cấp mới thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+        IF EXISTS (
+            SELECT 1 
+            FROM sys.openkeys 
+            WHERE key_name = 'SK_NCC'
+        )
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_NCC;
+        END
+
+        SET @thongBao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemNhanVien]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_ThemNhanVien] (
+    @MaNV CHAR(10),
+    @TenNV NVARCHAR(50),
+    @GioiTinh NVARCHAR(3),
+    @NgaySinhNV DATETIME,
+    @STK NVARCHAR(50), -- Đã sửa lại cho khớp với bảng (NVARCHAR(50))
+    @SDTNV CHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- Kiểm tra dữ liệu bắt buộc không được để trống
+    IF @MaNV IS NULL OR @TenNV IS NULL
+    BEGIN
+        SET @thongBao = N'Lỗi: Mã nhân viên và Tên nhân viên không được để trống!';
+        RETURN;
+    END
+
+    BEGIN TRY
+        -- 1. Kiểm tra trùng lặp Khóa chính và các cột UNIQUE
+        IF EXISTS (SELECT 1 FROM NHANVIEN WHERE MaNV = @MaNV)
+        BEGIN
+            SET @thongBao = N'Lỗi: Mã nhân viên này đã tồn tại trong hệ thống!';
+            RETURN;
+        END
+
+        IF EXISTS (SELECT 1 FROM NHANVIEN WHERE SDTNV = @SDTNV)
+        BEGIN
+            SET @thongBao = N'Lỗi: Số điện thoại này đã được đăng ký cho nhân viên khác!';
+            RETURN;
+        END
+
+        IF @STK IS NOT NULL AND EXISTS (SELECT 1 FROM NHANVIEN WHERE STK = @STK)
+        BEGIN
+            SET @thongBao = N'Lỗi: Số tài khoản này đã tồn tại trong hệ thống!';
+            RETURN;
+        END
+
+        -- 2. Tiến hành thêm dữ liệu
+        BEGIN TRANSACTION;
+        
+        INSERT INTO NHANVIEN (MaNV, TenNV, GioiTinh, NgaySinhNV, STK, SDTNV)
+        VALUES (@MaNV, @TenNV, @GioiTinh, @NgaySinhNV, @STK, @SDTNV);
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm nhân viên thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        -- Bắt các lỗi ràng buộc CHECK từ database (tuổi, định dạng sđt, giới tính...)
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemNhanVien_MaHoa]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_ThemNhanVien_MaHoa] (
+    @MaNV CHAR(10),
+    @TenNV NVARCHAR(50),
+    @GioiTinh NVARCHAR(3),
+    @NgaySinhNV DATETIME,
+    @STK CHAR(20),
+    @SDTNV CHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    IF @MaNV IS NULL OR @TenNV IS NULL
+    BEGIN
+        SET @thongBao = N'Mã nhân viên và tên nhân viên không được để trống!';
+        RETURN;
+    END
+
+    IF @GioiTinh NOT IN (N'Nam', N'Nữ')
+    BEGIN
+        SET @thongBao = N'Giới tính không hợp lệ!';
+        RETURN;
+    END
+
+    IF @NgaySinhNV >= GETDATE()
+    BEGIN
+        SET @thongBao = N'Ngày sinh nhân viên không hợp lệ!';
+        RETURN;
+    END
+
+    IF LEN(@SDTNV) <> 10 OR @SDTNV LIKE '%[^0-9]%'
+    BEGIN
+        SET @thongBao = N'Số điện thoại nhân viên không hợp lệ!';
+        RETURN;
+    END
+
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        OPEN SYMMETRIC KEY SK_NHANVIEN
+        DECRYPTION BY CERTIFICATE Cert_NHANVIEN;
+
+        IF EXISTS (SELECT 1 FROM NHANVIEN WHERE MaNV = @MaNV)
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_NHANVIEN;
+            ROLLBACK TRANSACTION;
+            SET @thongBao = N'Mã nhân viên đã tồn tại!';
+            RETURN;
+        END
+
+        IF EXISTS (
+            SELECT 1 
+            FROM NHANVIEN 
+            WHERE CONVERT(CHAR(10), DecryptByKey(SDTNV)) = @SDTNV
+        )
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_NHANVIEN;
+            ROLLBACK TRANSACTION;
+            SET @thongBao = N'Số điện thoại đã được đăng ký cho nhân viên khác!';
+            RETURN;
+        END
+
+        IF EXISTS (
+            SELECT 1 
+            FROM NHANVIEN 
+            WHERE CONVERT(CHAR(20), DecryptByKey(STK)) = @STK
+        )
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_NHANVIEN;
+            ROLLBACK TRANSACTION;
+            SET @thongBao = N'Số tài khoản đã tồn tại trong hệ thống!';
+            RETURN;
+        END
+
+        INSERT INTO NHANVIEN (MaNV, TenNV, GioiTinh, NgaySinhNV, STK, SDTNV)
+        VALUES (
+            @MaNV,
+            @TenNV,
+            @GioiTinh,
+            @NgaySinhNV,
+            EncryptByKey(Key_GUID('SK_NHANVIEN'), CONVERT(CHAR(20), @STK)),
+            EncryptByKey(Key_GUID('SK_NHANVIEN'), CONVERT(CHAR(10), @SDTNV))
+        );
+
+        CLOSE SYMMETRIC KEY SK_NHANVIEN;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm nhân viên thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+        IF EXISTS (
+            SELECT 1 
+            FROM sys.openkeys 
+            WHERE key_name = 'SK_NHANVIEN'
+        )
+        BEGIN
+            CLOSE SYMMETRIC KEY SK_NHANVIEN;
+        END
+
+        SET @thongBao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemNVL]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_ThemNVL](
+    @MaNVL CHAR(6),
+    @TenNVL NVARCHAR(100),
+    @DVT NVARCHAR(10),
+    @thongbao NVARCHAR(300) OUTPUT,
+    @ret_val BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET NOCOUNT ON;
+    SET @ret_val = 0; SET @thongbao = N'';
+ 
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        -- 1. Kiểm tra trống
+        IF @MaNVL IS NULL OR LTRIM(RTRIM(@MaNVL)) = '' OR @TenNVL IS NULL OR LTRIM(RTRIM(@TenNVL)) = ''
+        BEGIN
+            SET @thongbao = N'Lỗi: Mã và Tên nguyên vật liệu không được để trống!';
+            ROLLBACK TRANSACTION; RETURN;
+        END
+        -- 2. Kiểm tra trùng
+        IF EXISTS (SELECT 1 FROM NVL WHERE MaNVL = @MaNVL)
+        BEGIN
+            SET @thongbao = N'Lỗi: Mã Nguyên vật liệu đã tồn tại!';
+            ROLLBACK TRANSACTION; RETURN;
+        END
+        -- 3. Insert (Chỉ dùng 3 cột theo sơ đồ)
+        INSERT INTO NVL (MaNVL, TenNVL, DVT)
+        VALUES (@MaNVL, @TenNVL, @DVT);
+ 
+        COMMIT TRANSACTION;
+        SET @thongbao = N'Thêm nguyên vật liệu mới thành công!';
+        SET @ret_val = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        SET @thongbao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+        SET @ret_val = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThemSanPham]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE   PROCEDURE [dbo].[sp_ThemSanPham] (
+    @MaSP CHAR(20),        -- Đã đồng bộ CHAR(20)
+    @TenSP NVARCHAR(50),   -- Đã đồng bộ NVARCHAR(50)
+    @GiaSP MONEY,          -- Đã đồng bộ MONEY
+    @MaLSP VARCHAR(10),    -- Đã đồng bộ VARCHAR(10)
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- 1. Kiểm tra dữ liệu bắt buộc (NOT NULL)
+    IF @MaSP IS NULL OR @TenSP IS NULL OR @GiaSP IS NULL
+    BEGIN
+        SET @thongBao = N'Lỗi: Mã sản phẩm, Tên sản phẩm và Giá bán không được để trống!';
+        RETURN;
+    END
+
+    BEGIN TRY
+        -- 2. Kiểm tra trùng Mã Sản Phẩm (Khóa chính)
+        IF EXISTS (SELECT 1 FROM SANPHAM WHERE MaSP = @MaSP)
+        BEGIN
+            SET @thongBao = N'Lỗi: Mã sản phẩm này đã tồn tại trong menu!';
+            RETURN;
+        END
+
+        -- 3. Kiểm tra Giá bán phải lớn hơn hoặc bằng 0
+        IF @GiaSP < 0
+        BEGIN
+            SET @thongBao = N'Lỗi: Giá bán sản phẩm không được là số âm!';
+            RETURN;
+        END
+
+        -- 4. Kiểm tra Mã Loại Sản Phẩm có tồn tại không (Khóa ngoại)
+        IF @MaLSP IS NOT NULL AND NOT EXISTS (SELECT 1 FROM LOAISANPHAM WHERE MaLSP = @MaLSP)
+        BEGIN
+            SET @thongBao = N'Lỗi: Mã Loại Sản Phẩm không tồn tại trong hệ thống. Vui lòng kiểm tra lại danh mục!';
+            RETURN;
+        END
+
+        -- 5. Tiến hành thêm mới vào bảng
+        BEGIN TRANSACTION;
+        
+        INSERT INTO SANPHAM (MaSP, TenSP, GiaSP, MaLSP)
+        VALUES (@MaSP, @TenSP, @GiaSP, @MaLSP);
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Thêm sản phẩm mới vào Menu thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ThongKeDoanhThu_TungSanPham]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+/*
+=======================================================================
+* Tên module: sp_ThongKeDoanhThu_TungSanPham
+* Chức năng : Báo cáo thống kê số lượng bán và doanh thu của từng 
+*             sản phẩm trong khoảng thời gian tùy chọn.
+* Bảng truy xuất: HOADON_BAN, CTHD_BAN, SANPHAM
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_ThongKeDoanhThu_TungSanPham] (
+    @TuNgay DATETIME,
+    @DenNgay DATETIME,
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    -- READ COMMITTED là lựa chọn tốt nhất cho báo cáo: Không chặn ghi, tránh đọc rác
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    SET NOCOUNT ON;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    BEGIN TRY
+        -- 1. Chuẩn hóa khoảng thời gian (Đảm bảo lấy hết dữ liệu đến cuối ngày kết thúc)
+        -- Nếu @DenNgay chỉ có ngày (ví dụ 2024-12-31), ta cộng thêm để lấy đến 23:59:59
+        IF @TuNgay > @DenNgay
+        BEGIN
+            SET @thongBao = N'Lỗi: Ngày bắt đầu không được lớn hơn ngày kết thúc!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra dữ liệu tồn tại
+        IF NOT EXISTS (
+            SELECT 1 
+            FROM HOADON_BAN 
+            WHERE TGBan >= @TuNgay AND TGBan <= @DenNgay
+        )
+        BEGIN
+            SET @thongBao = N'Thông báo: Không có giao dịch bán hàng nào trong khoảng thời gian này!';
+            SET @check = 1;
+            -- Vẫn trả về một bảng trống để tránh lỗi ở tầng giao diện
+            SELECT TOP 0 NULL AS [Mã Sản Phẩm]; 
+            RETURN;
+        END
+
+        -- 3. Truy vấn thống kê
+        -- Sử dụng INNER JOIN để chỉ thống kê những sản phẩm thực sự có phát sinh doanh số
+        SELECT 
+            SP.MaSP AS [Mã Sản Phẩm],
+            SP.TenSP AS [Tên Sản Phẩm],
+            SUM(CT.SoLuong) AS [Tổng Số Lượng Bán],
+            CAST(SUM(CT.ThanhTien) AS MONEY) AS [Tổng Doanh Thu]
+        FROM HOADON_BAN HD
+        JOIN CTHD_BAN CT ON HD.MaBILL = CT.MaBILL
+        JOIN SANPHAM SP ON CT.MaSP = SP.MaSP
+        WHERE HD.TGBan >= @TuNgay AND HD.TGBan <= @DenNgay
+        GROUP BY SP.MaSP, SP.TenSP
+        ORDER BY [Tổng Doanh Thu] DESC;
+
+        SET @thongBao = N'Thống kê doanh thu theo sản phẩm thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XemKhachHang_GiaiMa]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_XemKhachHang_GiaiMa]
+AS
+BEGIN
+    OPEN SYMMETRIC KEY SK_KHACHHANG
+    DECRYPTION BY CERTIFICATE Cert_KHACHHANG;
+
+    SELECT 
+        MaKH,
+        TenKH,
+        NgaySinhKH,
+        CONVERT(NVARCHAR(100), DecryptByKey(DiaChiKH)) AS DiaChiKH,
+        CONVERT(VARCHAR(10), DecryptByKey(SDTKH)) AS SDTKH
+    FROM KHACHHANG;
+
+    CLOSE SYMMETRIC KEY SK_KHACHHANG;
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XemNCC_GiaiMa]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_XemNCC_GiaiMa]
+AS
+BEGIN
+    OPEN SYMMETRIC KEY SK_NCC
+    DECRYPTION BY CERTIFICATE Cert_NCC;
+
+    SELECT 
+        MaNCC,
+        TenNCC,
+        CONVERT(NVARCHAR(150), DecryptByKey(DiaChiNCC)) AS DiaChiNCC,
+        CONVERT(VARCHAR(10), DecryptByKey(SDTNCC)) AS SDTNCC
+    FROM NCC;
+
+    CLOSE SYMMETRIC KEY SK_NCC;
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XemNhanVien_GiaiMa]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_XemNhanVien_GiaiMa]
+AS
+BEGIN
+    OPEN SYMMETRIC KEY SK_NHANVIEN
+    DECRYPTION BY CERTIFICATE Cert_NHANVIEN;
+
+    SELECT 
+        MaNV,
+        TenNV,
+        GioiTinh,
+        NgaySinhNV,
+        CONVERT(CHAR(20), DecryptByKey(STK)) AS STK,
+        CONVERT(CHAR(10), DecryptByKey(SDTNV)) AS SDTNV
+    FROM NHANVIEN;
+
+    CLOSE SYMMETRIC KEY SK_NHANVIEN;
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaChiTietHoaDonBan]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+/*
+=======================================================================
+* Tên module: sp_ThemCTHD_Ban
+* Chức năng : Thêm món vào Hóa đơn bán. Tính thành tiền tự động qua 
+*             Computed Column và CỘNG DỒN Tổng Tiền cho vỏ hóa đơn.
+* Bảng tác động: CTHD_BAN, HOADON_BAN
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaChiTietHoaDonBan]
+(
+    @MaBill CHAR(20), -- Đã sửa thành CHAR(20) cho khớp bảng HOADON_BAN
+    @MaSP CHAR(20),   -- Đã sửa thành CHAR(20) cho khớp bảng SANPHAM
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- 1. Validate dữ liệu đầu vào
+    IF @MaBill IS NULL OR LTRIM(RTRIM(@MaBill)) = ''
+    BEGIN
+        SET @thongBao = N'Lỗi: Mã hóa đơn bán không được để trống!';
+        RETURN;
+    END
+
+    IF @MaSP IS NULL OR LTRIM(RTRIM(@MaSP)) = ''
+    BEGIN
+        SET @thongBao = N'Lỗi: Mã sản phẩm không được để trống!';
+        RETURN;
+    END
+
+    -- 2. Kiểm tra tồn tại
+    IF NOT EXISTS (SELECT 1 FROM HOADON_BAN WHERE MaBILL = @MaBill)
+    BEGIN
+        SET @thongBao = N'Lỗi: Hóa đơn bán không tồn tại!';
+        RETURN;
+    END
+
+    IF NOT EXISTS (SELECT 1 FROM CTHD_BAN WHERE MaBILL = @MaBill AND MaSP = @MaSP)
+    BEGIN
+        SET @thongBao = N'Lỗi: Sản phẩm này không có trong hóa đơn bán!';
+        RETURN;
+    END
+
+    -- 3. Tiến hành Xóa và Cập nhật Tổng tiền
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        -- BƯỚC 1: Xóa dòng chi tiết món ăn/đồ uống
+        DELETE FROM CTHD_BAN
+        WHERE MaBILL = @MaBill AND MaSP = @MaSP;
+
+        -- BƯỚC 2: Tính lại Tổng tiền cho vỏ hóa đơn (Tính trên cột Computed Column ThanhTien)
+        UPDATE HOADON_BAN
+        SET TongTien = ISNULL(
+            (
+                SELECT SUM(ThanhTien)
+                FROM CTHD_BAN
+                WHERE MaBILL = @MaBill
+            ), 0 -- Nếu khách hủy món cuối cùng (bill trống), Tổng tiền trả về 0
+        )
+        WHERE MaBILL = @MaBill;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Xóa món khỏi hóa đơn thành công và đã cập nhật lại tổng tiền!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        -- Bắt lỗi an toàn
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+        SET @thongBao = N'Lỗi hệ thống khi xóa chi tiết hóa đơn bán: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaChiTietHoaDonNhap]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+/*
+=======================================================================
+* Tên module : sp_XoaChiTietHoaDonNhap
+* Chức năng  : Xóa một dòng chi tiết nguyên vật liệu khỏi hóa đơn nhập 
+*              và tự động tính lại tổng tiền cho vỏ hóa đơn.
+* Bảng tác động: CTHD_NHAP, HOADON_NHAP
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaChiTietHoaDonNhap]
+(
+    @MaHD_NH CHAR(10),
+    @MaNVL CHAR(6), -- Đã sửa lại thành CHAR(6) cho khớp bảng NVL
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- 1. Validate dữ liệu đầu vào
+    IF @MaHD_NH IS NULL OR LTRIM(RTRIM(@MaHD_NH)) = ''
+    BEGIN
+        SET @thongBao = N'Lỗi: Mã hóa đơn nhập không được để trống!';
+        RETURN;
+    END
+
+    IF @MaNVL IS NULL OR LTRIM(RTRIM(@MaNVL)) = ''
+    BEGIN
+        SET @thongBao = N'Lỗi: Mã nguyên vật liệu không được để trống!';
+        RETURN;
+    END
+
+    -- 2. Kiểm tra tồn tại
+    IF NOT EXISTS (SELECT 1 FROM HOADON_NHAP WHERE MaHD_NH = @MaHD_NH)
+    BEGIN
+        SET @thongBao = N'Lỗi: Hóa đơn nhập không tồn tại!';
+        RETURN;
+    END
+
+    IF NOT EXISTS (SELECT 1 FROM CTHD_NHAP WHERE MaHD_NH = @MaHD_NH AND MaNVL = @MaNVL)
+    BEGIN
+        SET @thongBao = N'Lỗi: Chi tiết nguyên vật liệu này không có trong hóa đơn!';
+        RETURN;
+    END
+
+    -- 3. Tiến hành Xóa và Cập nhật
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        -- BƯỚC 1: Xóa dòng chi tiết
+        DELETE FROM CTHD_NHAP
+        WHERE MaHD_NH = @MaHD_NH AND MaNVL = @MaNVL;
+
+        -- BƯỚC 2: Tính lại Tổng tiền cho vỏ hóa đơn (Tính trên cột ThanhTien)
+        UPDATE HOADON_NHAP
+        SET TongTien = ISNULL(
+            (
+                SELECT SUM(ThanhTien) 
+                FROM CTHD_NHAP
+                WHERE MaHD_NH = @MaHD_NH
+            ), 0 -- Nếu xóa hết sạch chi tiết thì SUM ra NULL, ISNULL sẽ gán về 0
+        )
+        WHERE MaHD_NH = @MaHD_NH;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Xóa chi tiết nhập thành công và đã cập nhật lại tổng tiền!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+        SET @thongBao = N'Lỗi hệ thống khi xóa chi tiết hóa đơn nhập: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaHoaDonBan]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+/*
+=======================================================================
+* Tên module : sp_XoaHoaDonBan
+* Chức năng  : Xóa hóa đơn bán và toàn bộ chi tiết hóa đơn.
+*              Đồng thời trả lại trạng thái Bàn về 'Trống'.
+* Bảng tác động: HOADON_BAN, CTHD_BAN, VITRI
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaHoaDonBan]
+(
+    @MaBill CHAR(20), -- Đã đồng bộ lên CHAR(20)
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- 1. Validate đầu vào
+    IF @MaBill IS NULL OR LTRIM(RTRIM(@MaBill)) = ''
+    BEGIN
+        SET @thongBao = N'Mã hóa đơn bán không được để trống!';
+        RETURN;
+    END
+
+    -- 2. Kiểm tra tồn tại và lấy MSBAN để lát nữa trả lại trạng thái bàn
+    DECLARE @MSBan_Tam CHAR(10);
+    
+    SELECT @MSBan_Tam = MSBAN 
+    FROM HOADON_BAN 
+    WHERE MaBILL = @MaBill;
+
+    IF @MSBan_Tam IS NULL
+    BEGIN
+        SET @thongBao = N'Hóa đơn bán không tồn tại hoặc đã bị xóa trước đó!';
+        RETURN;
+    END
+
+    -- 3. Bắt đầu giao dịch
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        -- BƯỚC 1: Xóa con trước (Chi tiết hóa đơn)
+        DELETE FROM CTHD_BAN
+        WHERE MaBILL = @MaBill;
+
+        -- BƯỚC 2: Xóa cha sau (Vỏ hóa đơn)
+        DELETE FROM HOADON_BAN
+        WHERE MaBILL = @MaBill;
+
+        -- BƯỚC 3: Trả lại trạng thái bàn về 'Trống'
+        UPDATE VITRI 
+        SET TrangThai = N'Trống' 
+        WHERE MSBAN = @MSBan_Tam;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Hủy hóa đơn thành công! Bàn đã được trả về trạng thái Trống.';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+        SET @thongBao = N'Lỗi hệ thống khi xóa hóa đơn bán: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaHoaDonNhap]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE   PROCEDURE [dbo].[sp_XoaHoaDonNhap]
+(
+    @MaHD_NH CHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    -- Đồng bộ mức độ cô lập giao dịch
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- 1. Validate đầu vào
+    IF @MaHD_NH IS NULL OR LTRIM(RTRIM(@MaHD_NH)) = ''
+    BEGIN
+        SET @thongBao = N'Mã hóa đơn nhập không được để trống!';
+        RETURN;
+    END
+
+    -- 2. Kiểm tra tồn tại
+    IF NOT EXISTS (SELECT 1 FROM HOADON_NHAP WHERE MaHD_NH = @MaHD_NH)
+    BEGIN
+        SET @thongBao = N'Hóa đơn nhập không tồn tại hoặc đã bị xóa!';
+        RETURN;
+    END
+
+    -- 3. Bắt đầu giao dịch xóa
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        -- XÓA CON TRƯỚC: Xóa toàn bộ chi tiết nguyên vật liệu thuộc hóa đơn này
+        DELETE FROM CTHD_NHAP
+        WHERE MaHD_NH = @MaHD_NH;
+
+        -- XÓA CHA SAU: Xóa vỏ hóa đơn nhập
+        DELETE FROM HOADON_NHAP
+        WHERE MaHD_NH = @MaHD_NH;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Xóa hóa đơn nhập và toàn bộ chi tiết thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        -- Kiểm tra an toàn trước khi Rollback
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+        SET @thongBao = N'Lỗi hệ thống khi xóa hóa đơn nhập: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaKhachHang]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--================================================================================
+--=====================================================================================
+/*
+=======================================================================
+* Tên module: sp_XoaKhachHang
+* Chức năng : Thực hiện xóa cứng (Hard Delete) khách hàng. 
+*             Ngăn chặn xóa nếu khách hàng đã có lịch sử mua hàng.
+* Bảng tác động: KHACHHANG, HOADON_BAN
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaKhachHang] (
+    @MaKH CHAR(10), 
+    @thongBao NVARCHAR(500) OUTPUT, 
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    -- Thiết lập mức cô lập giao dịch đồng bộ với các module khác
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    -- Kiểm tra dữ liệu truyền vào
+    IF @MaKH IS NULL
+    BEGIN
+        SET @thongBao = N'Lỗi: Mã khách hàng không được để trống!';
+        RETURN;
+    END
+
+    BEGIN TRY
+        -- 1. Kiểm tra khách hàng có tồn tại không
+        IF NOT EXISTS (SELECT 1 FROM KHACHHANG WHERE MaKH = @MaKH)
+        BEGIN
+            SET @thongBao = N'Lỗi: Khách hàng không tồn tại hoặc đã bị xóa trước đó!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra lịch sử mua hàng (Khóa ngoại)
+        IF EXISTS (SELECT 1 FROM HOADON_BAN WHERE MaKH = @MaKH)
+        BEGIN
+            SET @thongBao = N'Từ chối Xóa: Khách hàng này đã có lịch sử mua hàng. Xóa sẽ làm hỏng dữ liệu doanh thu!';
+            RETURN;
+        END
+
+        -- 3. Thực hiện xóa cứng nếu vượt qua kiểm tra
+        BEGIN TRANSACTION;
+        
+        DELETE FROM KHACHHANG WHERE MaKH = @MaKH;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Đã xóa khách hàng thành công!';
+        SET @check = 1;
+        
+    END TRY
+    BEGIN CATCH
+        -- Rollback nếu có lỗi trong quá trình thực thi lệnh DELETE
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaNCC]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--======================================================
+--=============================================================
+
+/*
+=======================================================================
+* Tên module: sp_XoaNCC
+* Chức năng : Xóa vật lý Nhà cung cấp. Bảo vệ dữ liệu kế toán bằng cách
+*             chặn xóa đối với những nhà cung cấp đã có lịch sử nhập hàng.
+* Bảng tác động: NCC, HOADON_NHAP
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaNCC] (
+    @MaNCC CHAR(6),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    BEGIN TRY
+        -- 1. Kiểm tra Nhà cung cấp có tồn tại không
+        IF NOT EXISTS (SELECT 1 FROM NCC WHERE MaNCC = @MaNCC)
+        BEGIN
+            SET @thongBao = N'Lỗi: Không tìm thấy Nhà cung cấp cần xóa!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra Khóa ngoại (Đã từng nhập hàng của đối tác này chưa?)
+        IF EXISTS (SELECT 1 FROM HOADON_NHAP WHERE MaNCC = @MaNCC)
+        BEGIN
+            SET @thongBao = N'Từ chối Xóa: Hệ thống đã ghi nhận lịch sử nhập kho từ đối tác này. Xóa sẽ làm mất dữ liệu công nợ và chi phí. Vui lòng ngưng hợp tác thay vì xóa!';
+            RETURN;
+        END
+
+        -- 3. Tiến hành xóa nếu chưa từng có giao dịch
+        BEGIN TRANSACTION;
+        
+        DELETE FROM NCC WHERE MaNCC = @MaNCC;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Xóa Nhà cung cấp thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        -- Rollback nếu có lỗi bất ngờ trong lúc DELETE
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaNhanVien]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--============================================================================================
+--============================================================================================
+
+/*
+=======================================================================
+* Tên module: sp_XoaNhanVien
+* Chức năng : Xóa nhân viên khỏi hệ thống. Ngăn chặn xóa nếu nhân viên 
+* đã có lịch sử lập Hóa Đơn Bán hoặc Hóa Đơn Nhập.
+* Bảng tác động: NHANVIEN, HOADON_BAN, HOADON_NHAP
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaNhanVien] (
+    @MaNV CHAR(10),
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    BEGIN TRY
+        -- 1. Kiểm tra nhân viên có tồn tại không
+        IF NOT EXISTS (SELECT 1 FROM NHANVIEN WHERE MaNV = @MaNV)
+        BEGIN
+            SET @thongBao = N'Lỗi: Không tìm thấy nhân viên cần xóa!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra Khóa ngoại: Nhân viên đã lập Hóa đơn bán chưa?
+        IF EXISTS (SELECT 1 FROM HOADON_BAN WHERE MaNV = @MaNV)
+        BEGIN
+            SET @thongBao = N'Từ chối Xóa: Nhân viên này đã từng lập Hóa Đơn Bán. Xóa sẽ làm hỏng dữ liệu doanh thu!';
+            RETURN;
+        END
+
+        -- 3. Kiểm tra Khóa ngoại: Nhân viên đã lập Hóa đơn nhập kho chưa?
+        IF EXISTS (SELECT 1 FROM HOADON_NHAP WHERE MaNV = @MaNV)
+        BEGIN
+            SET @thongBao = N'Từ chối Xóa: Nhân viên này đã từng lập Hóa Đơn Nhập Kho. Xóa sẽ làm hỏng dữ liệu kho!';
+            RETURN;
+        END
+
+        -- 4. Nếu vượt qua tất cả bài kiểm tra, tiến hành xóa
+        BEGIN TRANSACTION;
+        
+        DELETE FROM NHANVIEN WHERE MaNV = @MaNV;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Xóa nhân viên thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        -- Rollback nếu có lỗi xảy ra trong quá trình DELETE
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaNVL]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+/*
+=======================================================================
+* Tên module : sp_XoaNVL
+* Chức năng  : Xóa vật lý Nguyên vật liệu nếu chưa phát sinh giao dịch.
+*              Bảo vệ toàn vẹn dữ liệu lịch sử nhập kho.
+* Bảng tác động: NVL, CTHD_NHAP
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaNVL] (
+	@MaNVL CHAR(6), -- Đã đồng bộ về CHAR(6) theo Master Script
+	@thongbao NVARCHAR(500) OUTPUT,
+	@ret_val BIT OUTPUT
+)
+AS
+BEGIN
+	SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+	SET NOCOUNT ON;
+	
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		SET @ret_val = 0;
+		SET @thongbao = N'';
+
+		-- 0. Kiểm tra đầu vào (Tránh truyền chuỗi rỗng hoặc NULL)
+		IF @MaNVL IS NULL OR LTRIM(RTRIM(@MaNVL)) = ''
+		BEGIN
+			SET @thongbao = N'Lỗi: Mã nguyên vật liệu không được để trống!';
+			ROLLBACK TRANSACTION; RETURN;
+		END
+
+		-- 1. Kiểm tra Nguyên vật liệu có tồn tại không
+		IF NOT EXISTS (SELECT 1 FROM NVL WHERE MaNVL = @MaNVL)
+		BEGIN
+			SET @thongbao = N'Lỗi: Không tìm thấy Nguyên vật liệu cần xóa!';
+			ROLLBACK TRANSACTION; RETURN;
+		END
+
+		-- 2. Kiểm tra Ràng buộc Khóa ngoại (Đã từng nhập hàng mã này chưa?)
+		IF EXISTS (SELECT 1 FROM CTHD_NHAP WHERE MaNVL = @MaNVL)
+		BEGIN
+			SET @thongbao = N'Từ chối Xóa: Nguyên vật liệu này đã có lịch sử nhập kho. Không thể xóa để bảo toàn dữ liệu kế toán!';
+			ROLLBACK TRANSACTION; RETURN;
+		END
+
+		-- 3. Tiến hành xóa vật lý
+		DELETE FROM NVL WHERE MaNVL = @MaNVL;
+
+		-- 4. Xác nhận thành công
+		SET @thongbao = N'Xóa Nguyên vật liệu thành công!';
+		SET @ret_val = 1;
+		COMMIT TRANSACTION;
+		
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+		SET @thongbao = N'Lỗi hệ thống: ' + ERROR_MESSAGE();
+		SET @ret_val = 0;
+	END CATCH
+END;
+GO
+/****** Object:  StoredProcedure [dbo].[sp_XoaSanPham]    Script Date: 5/3/2026 10:02:12 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+--==================================================================================
+--=================================================================================
+
+/*
+=======================================================================
+* Tên module: sp_XoaSanPham
+* Chức năng : Xóa sản phẩm khỏi hệ thống. Ngăn chặn xóa nếu sản phẩm 
+* đã phát sinh giao dịch trong Chi tiết Hóa Đơn Bán.
+* Bảng tác động: SANPHAM, CTHD_BAN
+=======================================================================
+*/
+CREATE   PROCEDURE [dbo].[sp_XoaSanPham] (
+    @MaSP CHAR(20), -- Đồng bộ kiểu dữ liệu CHAR(20)
+    @thongBao NVARCHAR(500) OUTPUT,
+    @check BIT OUTPUT
+)
+AS
+BEGIN
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    SET @thongBao = N'';
+    SET @check = 0;
+
+    BEGIN TRY
+        -- 1. Kiểm tra Sản phẩm có tồn tại không
+        IF NOT EXISTS (SELECT 1 FROM SANPHAM WHERE MaSP = @MaSP)
+        BEGIN
+            SET @thongBao = N'Lỗi: Không tìm thấy sản phẩm cần xóa!';
+            RETURN;
+        END
+
+        -- 2. Kiểm tra Khóa ngoại (Sản phẩm này đã từng được bán chưa?)
+        IF EXISTS (SELECT 1 FROM CTHD_BAN WHERE MaSP = @MaSP)
+        BEGIN
+            SET @thongBao = N'Từ chối Xóa: Sản phẩm này đã phát sinh giao dịch bán hàng trong quá khứ. Việc xóa sẽ làm hỏng dữ liệu doanh thu. Thay vào đó, hãy ẩn sản phẩm này trên phần mềm!';
+            RETURN;
+        END
+
+        -- 3. Tiến hành xóa nếu sản phẩm chưa từng được bán
+        BEGIN TRANSACTION;
+        
+        DELETE FROM SANPHAM WHERE MaSP = @MaSP;
+
+        COMMIT TRANSACTION;
+        SET @thongBao = N'Xóa sản phẩm thành công!';
+        SET @check = 1;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        
+        SET @thongBao = N'LỖI HỆ THỐNG: ' + ERROR_MESSAGE();
+        SET @check = 0;
+    END CATCH
+END;
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPane1', @value=N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
+Begin DesignProperties = 
+   Begin PaneConfigurations = 
+      Begin PaneConfiguration = 0
+         NumPanes = 4
+         Configuration = "(H (1[40] 4[20] 2[20] 3) )"
+      End
+      Begin PaneConfiguration = 1
+         NumPanes = 3
+         Configuration = "(H (1 [50] 4 [25] 3))"
+      End
+      Begin PaneConfiguration = 2
+         NumPanes = 3
+         Configuration = "(H (1 [50] 2 [25] 3))"
+      End
+      Begin PaneConfiguration = 3
+         NumPanes = 3
+         Configuration = "(H (4 [30] 2 [40] 3))"
+      End
+      Begin PaneConfiguration = 4
+         NumPanes = 2
+         Configuration = "(H (1 [56] 3))"
+      End
+      Begin PaneConfiguration = 5
+         NumPanes = 2
+         Configuration = "(H (2 [66] 3))"
+      End
+      Begin PaneConfiguration = 6
+         NumPanes = 2
+         Configuration = "(H (4 [50] 3))"
+      End
+      Begin PaneConfiguration = 7
+         NumPanes = 1
+         Configuration = "(V (3))"
+      End
+      Begin PaneConfiguration = 8
+         NumPanes = 3
+         Configuration = "(H (1[56] 4[18] 2) )"
+      End
+      Begin PaneConfiguration = 9
+         NumPanes = 2
+         Configuration = "(H (1 [75] 4))"
+      End
+      Begin PaneConfiguration = 10
+         NumPanes = 2
+         Configuration = "(H (1[66] 2) )"
+      End
+      Begin PaneConfiguration = 11
+         NumPanes = 2
+         Configuration = "(H (4 [60] 2))"
+      End
+      Begin PaneConfiguration = 12
+         NumPanes = 1
+         Configuration = "(H (1) )"
+      End
+      Begin PaneConfiguration = 13
+         NumPanes = 1
+         Configuration = "(V (4))"
+      End
+      Begin PaneConfiguration = 14
+         NumPanes = 1
+         Configuration = "(V (2))"
+      End
+      ActivePaneConfig = 0
+   End
+   Begin DiagramPane = 
+      Begin Origin = 
+         Top = 0
+         Left = 0
+      End
+      Begin Tables = 
+         Begin Table = "HOADON_NHAP"
+            Begin Extent = 
+               Top = 7
+               Left = 48
+               Bottom = 254
+               Right = 242
+            End
+            DisplayFlags = 280
+            TopColumn = 1
+         End
+      End
+   End
+   Begin SQLPane = 
+   End
+   Begin DataPane = 
+      Begin ParameterDefaults = ""
+      End
+   End
+   Begin CriteriaPane = 
+      Begin ColumnWidths = 11
+         Column = 1440
+         Alias = 900
+         Table = 1170
+         Output = 720
+         Append = 1400
+         NewValue = 1170
+         SortType = 1350
+         SortOrder = 1410
+         GroupBy = 1350
+         Filter = 1350
+         Or = 1350
+         Or = 1350
+         Or = 1350
+      End
+   End
+End
+' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'HOADON_NHAP_VIEW'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPaneCount', @value=1 , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'HOADON_NHAP_VIEW'
+GO
+USE [master]
+GO
+ALTER DATABASE [QLY_CONGCAFFE] SET  READ_WRITE 
+GO

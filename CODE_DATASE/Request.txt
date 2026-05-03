@@ -1,0 +1,596 @@
+Bạn là Senior C# Desktop Developer, Database Engineer và UI/UX Designer.
+
+Tôi có một database SQL Server tên QLY_CONGCAFFE dùng cho hệ thống quản lý bán hàng của doanh nghiệp Cafe Cộng. Database đã có sẵn các bảng, khóa chính, khóa ngoại, ràng buộc CHECK, VIEW và STORED PROCEDURE.
+
+Nhiệm vụ của bạn là xây dựng một ứng dụng quản lý bán hàng desktop kết nối trực tiếp với database QLY_CONGCAFFE.
+
+CÔNG NGHỆ YÊU CẦU
+
+Sử dụng:
+- C# .NET
+- WinForms hoặc WPF
+- SQL Server
+- ADO.NET
+- Stored Procedure
+- Giao diện tiếng Việt
+
+Ưu tiên WinForms nếu muốn dễ chạy, dễ bảo vệ đồ án và dễ kết nối SQL Server.
+
+DATABASE HIỆN CÓ
+
+Database gồm các bảng chính:
+
+1. LOAISANPHAM
+- MaLSP
+- TenLSP
+
+2. SANPHAM
+- MaSP
+- TenSP
+- MaLSP
+- GiaSP
+
+3. KHACHHANG
+- MaKH
+- TenKH
+- NgaySinhKH
+- SDTKH
+- DiaChiKH
+
+4. NHANVIEN
+- MaNV
+- TenNV
+- GioiTinh
+- NgaySinhNV
+- STK
+- SDTNV
+
+5. NCC
+- MaNCC
+- TenNCC
+- SDTNCC
+- DiaChiNCC
+
+6. NVL
+- MaNVL
+- TenNVL
+- DVT
+
+7. VITRI
+- MSBan
+- KVBan
+- TrangThai
+
+8. HOADON_BAN
+- MaBILL
+- TongTien
+- PTThanhToan
+- TGBAN
+- MaKH
+- MaNV
+- MSBAN
+
+9. CTHD_BAN
+- MaBILL
+- MaSP
+- SoLuong
+- DonGiaSP
+- ThanhTien là cột tự tính bằng SoLuong * DonGiaSP
+
+10. HOADON_NHAP
+- MaHD_NH
+- MaNV
+- MaNCC
+- NgayLap
+- PTThanhToan
+- TongTien
+- ThueVAT
+
+11. CTHD_NHAP
+- MaHD_NH
+- MaNVL
+- SoLuong
+- HSD
+- DonGiaNVL
+- ThanhTien là cột tự tính bằng SoLuong * DonGiaNVL
+
+Database có view:
+- HOADON_NHAP_VIEW
+
+Database có các stored procedure quan trọng:
+- sp_ThemSanPham
+- sp_SuaSanPham
+- sp_XoaSanPham
+- sp_ThemKhachHang
+- sp_ThemKhachHang_MaHoa
+- sp_SuaKhachHang
+- sp_XoaKhachHang
+- sp_XemKhachHang_GiaiMa
+- sp_ThemNhanVien
+- sp_ThemNhanVien_MaHoa
+- sp_SuaNhanVien
+- sp_XoaNhanVien
+- sp_XemNhanVien_GiaiMa
+- sp_ThemNCC
+- sp_ThemNCC_MaHoa
+- sp_SuaNCC
+- sp_XoaNCC
+- sp_XemNCC_GiaiMa
+- sp_ThemNVL
+- sp_SuaNVL
+- sp_XoaNVL
+- sp_ThemHoaDonBan
+- sp_ThemCTHD_Ban
+- sp_XoaChiTietHoaDonBan
+- sp_XoaHoaDonBan
+- sp_ThemHoaDonNhap
+- sp_ThemCTHD_Nhap
+- sp_XoaChiTietHoaDonNhap
+- sp_XoaHoaDonNhap
+- sp_ThongKeDoanhThu_TungSanPham
+
+Lưu ý:
+- Không tự bịa thêm bảng đăng nhập, tài khoản hoặc phân quyền nếu database chưa có.
+- Không tự bịa bảng tồn kho nếu database chưa có.
+- Không tự bịa stored procedure ngoài danh sách có sẵn.
+- Nếu cần chức năng chưa có trong database, hãy ghi rõ là "chức năng đề xuất bổ sung", không đưa vào chức năng chính bắt buộc.
+
+MỤC TIÊU ỨNG DỤNG
+
+Xây dựng ứng dụng quản lý bán hàng Cafe Cộng có các module chính sau:
+
+1. Dashboard tổng quan
+Hiển thị:
+- Tổng số sản phẩm
+- Tổng số khách hàng
+- Tổng số nhân viên
+- Tổng số nhà cung cấp
+- Tổng số bàn
+- Tổng hóa đơn bán
+- Tổng hóa đơn nhập
+- Doanh thu bán hàng
+- Danh sách sản phẩm bán chạy dựa trên CTHD_BAN
+- Trạng thái bàn: Trống, Có khách, Đã đặt
+
+Nếu database chưa có stored procedure dashboard, có thể dùng SELECT query có parameter an toàn hoặc đề xuất tạo thêm stored procedure thống kê.
+
+2. Quản lý loại sản phẩm
+Dựa trên bảng LOAISANPHAM.
+Chức năng:
+- Xem danh sách loại sản phẩm
+- Tìm kiếm loại sản phẩm
+- Thêm loại sản phẩm nếu database cho phép
+- Sửa loại sản phẩm nếu cần
+- Xóa loại sản phẩm nếu không bị ràng buộc bởi SANPHAM
+
+Nếu database chưa có stored procedure thêm/sửa/xóa LOAISANPHAM, hãy viết query parameterized hoặc đề xuất bổ sung stored procedure.
+
+3. Quản lý sản phẩm/menu
+Dựa trên bảng SANPHAM và LOAISANPHAM.
+Bắt buộc dùng các stored procedure:
+- sp_ThemSanPham
+- sp_SuaSanPham
+- sp_XoaSanPham
+
+Chức năng:
+- Hiển thị danh sách sản phẩm
+- Hiển thị tên loại sản phẩm thông qua MaLSP
+- Thêm sản phẩm mới
+- Sửa tên sản phẩm, giá bán, loại sản phẩm
+- Xóa sản phẩm nếu chưa phát sinh giao dịch
+- Tìm kiếm theo mã sản phẩm, tên sản phẩm, loại sản phẩm
+- Lọc theo loại sản phẩm
+- Kiểm tra giá bán không được âm
+- Hiển thị thông báo trả về từ output parameter @thongBao và @check
+
+4. Quản lý khách hàng
+Dựa trên bảng KHACHHANG.
+Bắt buộc dùng:
+- sp_ThemKhachHang_MaHoa hoặc sp_ThemKhachHang
+- sp_SuaKhachHang
+- sp_XoaKhachHang
+- sp_XemKhachHang_GiaiMa
+
+Ưu tiên dùng bản mã hóa nếu database đã tạo certificate và symmetric key:
+- sp_ThemKhachHang_MaHoa
+- sp_XemKhachHang_GiaiMa
+
+Chức năng:
+- Xem danh sách khách hàng đã giải mã số điện thoại và địa chỉ
+- Thêm khách hàng
+- Sửa thông tin khách hàng
+- Xóa khách hàng nếu chưa có lịch sử mua hàng
+- Tìm kiếm theo mã khách hàng, tên khách hàng, số điện thoại
+- Validate số điện thoại 10 chữ số
+- Validate ngày sinh nhỏ hơn ngày hiện tại
+
+5. Quản lý nhân viên
+Dựa trên bảng NHANVIEN.
+Bắt buộc dùng:
+- sp_ThemNhanVien_MaHoa hoặc sp_ThemNhanVien
+- sp_SuaNhanVien
+- sp_XoaNhanVien
+- sp_XemNhanVien_GiaiMa
+
+Ưu tiên dùng bản mã hóa nếu database đã tạo certificate và symmetric key:
+- sp_ThemNhanVien_MaHoa
+- sp_XemNhanVien_GiaiMa
+
+Chức năng:
+- Xem danh sách nhân viên đã giải mã số điện thoại và số tài khoản
+- Thêm nhân viên
+- Sửa nhân viên
+- Xóa nhân viên nếu chưa từng lập hóa đơn bán hoặc hóa đơn nhập
+- Tìm kiếm theo mã nhân viên, tên nhân viên, số điện thoại
+- Validate giới tính chỉ gồm Nam hoặc Nữ
+- Validate ngày sinh nhỏ hơn ngày hiện tại
+- Validate số điện thoại 10 chữ số
+
+6. Quản lý nhà cung cấp
+Dựa trên bảng NCC.
+Bắt buộc dùng:
+- sp_ThemNCC_MaHoa hoặc sp_ThemNCC
+- sp_SuaNCC
+- sp_XoaNCC
+- sp_XemNCC_GiaiMa
+
+Ưu tiên dùng bản mã hóa nếu database đã tạo certificate và symmetric key:
+- sp_ThemNCC_MaHoa
+- sp_XemNCC_GiaiMa
+
+Chức năng:
+- Xem danh sách nhà cung cấp đã giải mã số điện thoại và địa chỉ
+- Thêm nhà cung cấp
+- Sửa nhà cung cấp
+- Xóa nhà cung cấp nếu chưa có lịch sử nhập hàng
+- Tìm kiếm theo mã, tên, số điện thoại
+- Validate số điện thoại 10 chữ số
+
+7. Quản lý nguyên vật liệu
+Dựa trên bảng NVL.
+Bắt buộc dùng:
+- sp_ThemNVL
+- sp_SuaNVL
+- sp_XoaNVL
+
+Chức năng:
+- Xem danh sách nguyên vật liệu
+- Thêm nguyên vật liệu
+- Sửa tên nguyên vật liệu, đơn vị tính
+- Xóa nguyên vật liệu nếu chưa phát sinh trong CTHD_NHAP
+- Tìm kiếm theo mã, tên, đơn vị tính
+
+8. Quản lý bàn/vị trí
+Dựa trên bảng VITRI.
+Chức năng:
+- Xem danh sách bàn
+- Xem khu vực bàn
+- Xem trạng thái bàn
+- Lọc bàn theo trạng thái: Trống, Có khách, Đã đặt
+- Lọc bàn theo khu vực: Ngoài sân, Tầng 1, Tầng 2
+- Cập nhật trạng thái bàn nếu cần
+
+Lưu ý:
+- Khi tạo hóa đơn bán bằng sp_ThemHoaDonBan, bàn phải ở trạng thái Trống.
+- Sau khi mở bill, procedure sẽ cập nhật trạng thái bàn.
+- Khi xóa hóa đơn bán bằng sp_XoaHoaDonBan, procedure sẽ trả trạng thái bàn về Trống.
+
+9. Quản lý hóa đơn bán hàng
+Dựa trên:
+- HOADON_BAN
+- CTHD_BAN
+- SANPHAM
+- KHACHHANG
+- NHANVIEN
+- VITRI
+
+Bắt buộc dùng:
+- sp_ThemHoaDonBan
+- sp_ThemCTHD_Ban
+- sp_XoaChiTietHoaDonBan
+- sp_XoaHoaDonBan
+
+Luồng nghiệp vụ:
+1. Chọn bàn đang Trống.
+2. Chọn nhân viên bán hàng.
+3. Chọn khách hàng nếu có, cho phép để trống MaKH.
+4. Chọn phương thức thanh toán.
+5. Tạo hóa đơn bán bằng sp_ThemHoaDonBan.
+6. Nhận MaBill_Out từ output parameter.
+7. Thêm sản phẩm vào hóa đơn bằng sp_ThemCTHD_Ban.
+8. Khi thêm sản phẩm, lấy đơn giá từ bảng SANPHAM hoặc cho phép người dùng xác nhận đơn giá.
+9. CTHD_BAN tự tính ThanhTien.
+10. Procedure sp_ThemCTHD_Ban tự cộng dồn TongTien vào HOADON_BAN.
+11. Cho phép xóa một món khỏi hóa đơn bằng sp_XoaChiTietHoaDonBan.
+12. Cho phép hủy hóa đơn bằng sp_XoaHoaDonBan.
+
+Giao diện cần có:
+- Danh sách bàn bên trái
+- Khu vực chọn món/menu ở giữa
+- Giỏ hàng/hóa đơn hiện tại bên phải
+- Tổng tiền ở dưới
+- Nút mở bàn
+- Nút thêm món
+- Nút xóa món
+- Nút hủy hóa đơn
+- Nút làm mới
+
+10. Quản lý hóa đơn nhập hàng
+Dựa trên:
+- HOADON_NHAP
+- CTHD_NHAP
+- NVL
+- NCC
+- NHANVIEN
+
+Bắt buộc dùng:
+- sp_ThemHoaDonNhap
+- sp_ThemCTHD_Nhap
+- sp_XoaChiTietHoaDonNhap
+- sp_XoaHoaDonNhap
+
+Luồng nghiệp vụ:
+1. Chọn nhân viên lập phiếu nhập.
+2. Chọn nhà cung cấp.
+3. Nhập ngày lập.
+4. Chọn phương thức thanh toán.
+5. Nhập thuế VAT.
+6. Tạo hóa đơn nhập bằng sp_ThemHoaDonNhap.
+7. Nhận MaHD_NH_Out từ output parameter.
+8. Thêm nguyên vật liệu vào hóa đơn nhập bằng sp_ThemCTHD_Nhap.
+9. Nhập số lượng, đơn giá, hạn sử dụng.
+10. CTHD_NHAP tự tính ThanhTien.
+11. Procedure sp_ThemCTHD_Nhap tự cộng dồn TongTien vào HOADON_NHAP.
+12. Cho phép xóa chi tiết nhập bằng sp_XoaChiTietHoaDonNhap.
+13. Cho phép xóa toàn bộ hóa đơn nhập bằng sp_XoaHoaDonNhap.
+
+11. Thống kê báo cáo
+Bắt buộc dùng:
+- sp_ThongKeDoanhThu_TungSanPham
+
+Chức năng:
+- Chọn từ ngày
+- Chọn đến ngày
+- Thống kê số lượng bán từng sản phẩm
+- Thống kê doanh thu từng sản phẩm
+- Sắp xếp theo doanh thu giảm dần
+- Hiển thị thông báo từ @thongBao và @check
+- Có thể xuất dữ liệu ra Excel nếu dùng thư viện hỗ trợ
+
+Nếu muốn mở rộng báo cáo, hãy đề xuất thêm stored procedure, không tự coi là bắt buộc nếu database chưa có.
+
+GIAO DIỆN YÊU CẦU
+
+Thiết kế giao diện chuyên nghiệp theo phong cách Cafe Cộng:
+
+Màu sắc:
+- Nâu cafe
+- Kem
+- Xanh rêu hoặc xanh đậm
+- Trắng
+- Xám nhạt
+
+Layout:
+- Form chính có sidebar bên trái
+- Header trên cùng hiển thị tên hệ thống: "Hệ thống quản lý bán hàng Cafe Cộng"
+- Khu vực nội dung chính ở giữa
+- Dashboard dùng card thống kê
+- DataGridView đẹp, có căn chỉnh cột, format tiền tệ
+- Các form nhập liệu dùng label rõ ràng
+- Button có màu nhất quán:
+  - Thêm: xanh
+  - Sửa: cam
+  - Xóa: đỏ
+  - Lưu: xanh đậm
+  - Hủy: xám
+  - Làm mới: xanh dương
+
+Các màn hình cần có:
+1. DashboardForm
+2. SanPhamForm
+3. LoaiSanPhamForm
+4. KhachHangForm
+5. NhanVienForm
+6. NhaCungCapForm
+7. NguyenVatLieuForm
+8. BanForm
+9. HoaDonBanForm
+10. HoaDonNhapForm
+11. BaoCaoForm
+
+Lưu ý về đăng nhập:
+- Database hiện chưa có bảng TAIKHOAN hoặc USERS dành cho đăng nhập ứng dụng.
+- Vì vậy không bắt buộc xây dựng form đăng nhập thực tế.
+- Nếu cần màn hình đăng nhập để demo, hãy tạo login giả bằng cấu hình trong app hoặc đề xuất bổ sung bảng TAIKHOAN.
+- Không được tự bịa là database đã có bảng tài khoản.
+
+KIẾN TRÚC SOURCE CODE
+
+Tổ chức project như sau:
+
+CafeCongManagement/
+│
+├── Models/
+│   ├── SanPham.cs
+│   ├── LoaiSanPham.cs
+│   ├── KhachHang.cs
+│   ├── NhanVien.cs
+│   ├── NhaCungCap.cs
+│   ├── NguyenVatLieu.cs
+│   ├── Ban.cs
+│   ├── HoaDonBan.cs
+│   ├── ChiTietHoaDonBan.cs
+│   ├── HoaDonNhap.cs
+│   └── ChiTietHoaDonNhap.cs
+│
+├── DataAccess/
+│   ├── DatabaseConnection.cs
+│   ├── DbHelper.cs
+│   ├── SanPhamDAL.cs
+│   ├── KhachHangDAL.cs
+│   ├── NhanVienDAL.cs
+│   ├── NhaCungCapDAL.cs
+│   ├── NguyenVatLieuDAL.cs
+│   ├── BanDAL.cs
+│   ├── HoaDonBanDAL.cs
+│   ├── HoaDonNhapDAL.cs
+│   └── BaoCaoDAL.cs
+│
+├── Services/
+│   ├── SanPhamService.cs
+│   ├── KhachHangService.cs
+│   ├── NhanVienService.cs
+│   ├── NhaCungCapService.cs
+│   ├── NguyenVatLieuService.cs
+│   ├── BanService.cs
+│   ├── HoaDonBanService.cs
+│   ├── HoaDonNhapService.cs
+│   └── BaoCaoService.cs
+│
+├── Forms/
+│   ├── MainForm.cs
+│   ├── DashboardForm.cs
+│   ├── SanPhamForm.cs
+│   ├── LoaiSanPhamForm.cs
+│   ├── KhachHangForm.cs
+│   ├── NhanVienForm.cs
+│   ├── NhaCungCapForm.cs
+│   ├── NguyenVatLieuForm.cs
+│   ├── BanForm.cs
+│   ├── HoaDonBanForm.cs
+│   ├── HoaDonNhapForm.cs
+│   └── BaoCaoForm.cs
+│
+├── Helpers/
+│   ├── MessageHelper.cs
+│   ├── ValidationHelper.cs
+│   ├── FormatHelper.cs
+│   └── StoredProcedureHelper.cs
+│
+└── App.config
+
+YÊU CẦU KẾT NỐI DATABASE
+
+Tạo connection string trong App.config:
+
+Data Source=localhost;
+Initial Catalog=QLY_CONGCAFFE;
+Integrated Security=True;
+TrustServerCertificate=True;
+
+Hoặc hỗ trợ SQL Authentication:
+
+Data Source=localhost;
+Initial Catalog=QLY_CONGCAFFE;
+User ID=sa;
+Password=your_password;
+TrustServerCertificate=True;
+
+Yêu cầu:
+- Có class DatabaseConnection để mở kết nối.
+- Có hàm TestConnection.
+- Nếu không kết nối được, hiển thị lỗi tiếng Việt.
+- Tất cả câu lệnh SQL phải dùng parameter.
+- Khi gọi stored procedure có output parameter @thongBao và @check, phải đọc kết quả output và hiển thị cho người dùng.
+
+YÊU CẦU CODE
+
+1. Code phải chạy được.
+2. Không viết code giả.
+3. Không bỏ sót các module chính có stored procedure.
+4. Ưu tiên gọi stored procedure thay vì viết lại logic SQL.
+5. Với bảng chưa có stored procedure, chỉ viết query parameterized đơn giản cho xem/tìm kiếm.
+6. Tách code theo tầng Models, DAL, Services, Forms.
+7. Có try-catch xử lý lỗi SQL.
+8. Có validate dữ liệu ở giao diện trước khi gọi database.
+9. Hiển thị thông báo rõ ràng bằng tiếng Việt.
+10. Format tiền tệ theo VNĐ.
+11. Không để giao diện bị đơ khi load dữ liệu lớn.
+12. Với các bảng dữ liệu lớn, cần có tìm kiếm/lọc và có thể phân trang nếu cần.
+
+CÁC LƯU Ý NGHIỆP VỤ QUAN TRỌNG
+
+1. Không sửa trực tiếp cột ThanhTien vì đây là computed column.
+2. Khi thêm chi tiết hóa đơn bán, dùng sp_ThemCTHD_Ban để procedure tự cập nhật TongTien.
+3. Khi xóa chi tiết hóa đơn bán, dùng sp_XoaChiTietHoaDonBan để procedure tự tính lại TongTien.
+4. Khi xóa hóa đơn bán, dùng sp_XoaHoaDonBan để xóa chi tiết, xóa hóa đơn và trả trạng thái bàn về Trống.
+5. Khi thêm hóa đơn nhập, dùng sp_ThemHoaDonNhap để lấy MaHD_NH_Out.
+6. Khi thêm chi tiết hóa đơn nhập, dùng sp_ThemCTHD_Nhap để tự cộng dồn TongTien.
+7. Khi hiển thị khách hàng, nhân viên, nhà cung cấp nếu dữ liệu đã mã hóa thì dùng các procedure giải mã.
+8. Nếu certificate hoặc symmetric key chưa tồn tại, cần thông báo rằng chức năng mã hóa/giải mã cần cấu hình database trước.
+9. Không bắt buộc quản lý tồn kho vì database hiện chưa có bảng tồn kho hoặc cột tồn kho.
+10. Không bắt buộc đăng nhập vì database hiện chưa có bảng tài khoản ứng dụng.
+
+OUTPUT CẦN TRẢ VỀ
+
+Hãy trả kết quả theo thứ tự:
+
+PHẦN 1: Phân tích database hiện có
+- Danh sách bảng
+- Mối quan hệ khóa ngoại
+- Danh sách stored procedure
+- Danh sách view
+- Module nghiệp vụ tương ứng
+
+PHẦN 2: Thiết kế chức năng ứng dụng
+- Liệt kê từng màn hình
+- Chức năng từng màn hình
+- Stored procedure được dùng cho từng chức năng
+
+PHẦN 3: Thiết kế giao diện
+- Màu sắc
+- Layout
+- Sidebar
+- Dashboard
+- Thiết kế form hóa đơn bán
+- Thiết kế form hóa đơn nhập
+
+PHẦN 4: Thiết kế kiến trúc source code
+- Sơ đồ thư mục
+- Vai trò từng tầng
+- Quy chuẩn đặt tên class
+- Quy chuẩn xử lý output parameter từ stored procedure
+
+PHẦN 5: Viết source code hoàn chỉnh
+- DatabaseConnection.cs
+- DbHelper.cs
+- Models
+- DAL
+- Services
+- MainForm
+- Các Form module
+- Code gọi stored procedure có output parameter
+- Code load DataGridView
+- Code validate dữ liệu
+
+PHẦN 6: Hướng dẫn chạy ứng dụng
+- Cài SQL Server
+- Chạy script database
+- Kiểm tra database QLY_CONGCAFFE
+- Cấu hình connection string
+- Build project
+- Chạy app
+- Test từng chức năng
+
+PHẦN 7: Kiểm thử
+Tạo checklist test:
+- Test kết nối database
+- Test xem sản phẩm
+- Test thêm/sửa/xóa sản phẩm
+- Test xem khách hàng giải mã
+- Test thêm khách hàng mã hóa
+- Test xem nhân viên giải mã
+- Test thêm/sửa/xóa nhân viên
+- Test xem nhà cung cấp giải mã
+- Test thêm/sửa/xóa nhà cung cấp
+- Test thêm/sửa/xóa nguyên vật liệu
+- Test mở bàn tạo hóa đơn bán
+- Test thêm món vào bill
+- Test xóa món khỏi bill
+- Test hủy bill
+- Test tạo hóa đơn nhập
+- Test thêm nguyên vật liệu vào hóa đơn nhập
+- Test xóa hóa đơn nhập
+- Test thống kê doanh thu từng sản phẩm
+
+Bây giờ hãy bắt đầu bằng PHẦN 1: Phân tích database QLY_CONGCAFFE.
